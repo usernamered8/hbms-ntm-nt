@@ -13,7 +13,7 @@ import dev.golem.core.world.ItemStacks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.nbt.CompoundTag;
@@ -278,7 +278,7 @@ public class TileEntityMassStorage extends TileEntityCrateBase implements IRORVa
     }
 
     @Override
-    public void serialize(RegistryFriendlyByteBuf buf) {
+    public void serialize(FriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeInt(stockpile);
         buf.writeBoolean(output);
@@ -288,7 +288,7 @@ public class TileEntityMassStorage extends TileEntityCrateBase implements IRORVa
     }
 
     @Override
-    public void deserialize(RegistryFriendlyByteBuf buf) {
+    public void deserialize(FriendlyByteBuf buf) {
         super.deserialize(buf);
         stockpile = Math.max(0, buf.readInt());
         output = buf.readBoolean();

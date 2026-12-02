@@ -2,7 +2,7 @@ package com.hbm.platform.fabric;
 
 //? if fabric {
 
-/*import com.hbm.Constants;
+import com.hbm.Constants;
 import dev.golem.core.registry.Tabs;
 import com.hbm.creativetabs.ModTabs;
 import com.hbm.items.ModFuelItems;
@@ -18,14 +18,14 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 
-/^*
+/**
  * HBM on Fabric: the {@code golemcore:entry} entrypoint (not {@code main}). Golem Core runs every Golem-based mod's
  * declarations in dependency order, then fills the registries, entity attributes, spawn placements and payloads once
  * for all of them, then runs {@link #registered} (see {@code dev.golem.core.platform.ModEntries}).
- ^/
+ */
 public class FabricInit implements ModEntry {
 
     private final com.hbm.HbmEntry common = new com.hbm.HbmEntry();
@@ -82,4 +82,4 @@ public class FabricInit implements ModEntry {
     }
 
 }
-*///?}
+//?}

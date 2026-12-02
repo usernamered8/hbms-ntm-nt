@@ -30,11 +30,11 @@ stonecutter {
             version("$version-$it", version).buildscript = "build.$it.gradle.kts"
         }
 
-        match("26.1", "fabric", "neoforge")
-        match("1.21.1", "fabric", "neoforge")
-        match("1.20.1", "fabric", "forge")
+        // The tree is now in 1.20.1 form, so only this node is needed. Upstream also registers
+        // 26.1/1.21.1, which makes every build configure several Minecraft versions.
+        match("1.20.1", "fabric")
 
-        vcsVersion = "26.1-neoforge"
+        vcsVersion = "1.20.1-fabric"
     }
 }
 
@@ -51,9 +51,7 @@ rootProject.name = "hbm"
 includeBuild("../Golem-Core") {
     dependencySubstitution {
         listOf(
-            "26.1-fabric", "26.1-neoforge",
-            "1.21.1-fabric", "1.21.1-neoforge",
-            "1.20.1-fabric", "1.20.1-forge",
+            "1.20.1-fabric",
         ).forEach { node ->
             val (mc, loader) = node.split('-', limit = 2)
             substitute(module("dev.golem:golemcore-$loader-$mc")).using(project(":$node"))

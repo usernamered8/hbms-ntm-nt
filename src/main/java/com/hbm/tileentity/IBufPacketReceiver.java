@@ -1,20 +1,20 @@
 package com.hbm.tileentity;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 
 /**
  * A {@link net.minecraft.world.level.block.entity.BlockEntity} that syncs to the client by cramming
  * arbitrary data into a network buffer (the 1.12.2 "BufPacket" mechanism), rather than via vanilla's
- * NBT update tag. Ported from 1.12.2 with {@code ByteBuf} → {@link RegistryFriendlyByteBuf} so item
+ * NBT update tag. Ported from 1.12.2 with {@code ByteBuf} → {@link FriendlyByteBuf} so item
  * stacks and other registry-aware values can be streamed.
  *
  * <p>The send/receive plumbing is cross-loader: {@link TileEntityLoadedBase#networkPackNT()} compiles
  * the payload server-side and {@code GolemNetwork.sendToTracking} ships it; the registered
- * client receiver resolves the tile and calls {@link #deserialize(RegistryFriendlyByteBuf)}.
+ * client receiver resolves the tile and calls {@link #deserialize(FriendlyByteBuf)}.
  */
 public interface IBufPacketReceiver {
 
-    void serialize(RegistryFriendlyByteBuf buf);
+    void serialize(FriendlyByteBuf buf);
 
-    void deserialize(RegistryFriendlyByteBuf buf);
+    void deserialize(FriendlyByteBuf buf);
 }

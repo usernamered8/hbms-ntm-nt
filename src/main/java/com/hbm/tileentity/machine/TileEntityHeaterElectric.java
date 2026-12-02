@@ -10,7 +10,7 @@ import com.hbm.tileentity.MachineCore;
 import com.hbm.tileentity.ModBlockEntities;
 import com.hbm.tileentity.TileEntityLoadedBase;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import dev.golem.core.data.DataIn;
@@ -116,7 +116,7 @@ public class TileEntityHeaterElectric extends TileEntityLoadedBase implements IH
     // --- sync + persistence (1.12.2 keys) ---
 
     @Override
-    public void serialize(RegistryFriendlyByteBuf buf) {
+    public void serialize(FriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeByte(setting);
         buf.writeInt(heatEnergy);
@@ -124,7 +124,7 @@ public class TileEntityHeaterElectric extends TileEntityLoadedBase implements IH
     }
 
     @Override
-    public void deserialize(RegistryFriendlyByteBuf buf) {
+    public void deserialize(FriendlyByteBuf buf) {
         super.deserialize(buf);
         setting = buf.readByte();
         heatEnergy = buf.readInt();

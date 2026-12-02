@@ -20,7 +20,7 @@ import com.hbm.tileentity.TileEntityLoadedBase;
 import dev.golem.core.data.DataIn;
 import dev.golem.core.data.DataOut;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -261,7 +261,7 @@ public class TileEntityMachineIndustrialTurbine extends TileEntityLoadedBase
     }
 
     @Override
-    public void serialize(RegistryFriendlyByteBuf buf) {
+    public void serialize(FriendlyByteBuf buf) {
         super.serialize(buf);
         if (syncedInputResource == null) tanks[0].serialize(buf, syncedInputFill);
         else tanks[0].serialize(buf, syncedInputFill, syncedInputResource, syncedInputPin);
@@ -271,7 +271,7 @@ public class TileEntityMachineIndustrialTurbine extends TileEntityLoadedBase
     }
 
     @Override
-    public void deserialize(RegistryFriendlyByteBuf buf) {
+    public void deserialize(FriendlyByteBuf buf) {
         super.deserialize(buf);
         tanks[0].deserialize(buf);
         tanks[1].deserialize(buf);

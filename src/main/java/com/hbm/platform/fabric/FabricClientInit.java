@@ -2,7 +2,7 @@ package com.hbm.platform.fabric;
 
 //? if fabric {
 
-/*import com.hbm.client.HbmClientRegistrations;
+import com.hbm.client.HbmClientRegistrations;
 import com.hbm.packet.BlockEntitySyncPayload;
 import com.hbm.packet.EntityPropsSyncPayload;
 import com.hbm.packet.HbmPackets;
@@ -13,7 +13,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -22,7 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-/^* Fabric client entrypoint: registers HBM menu screens, BlockEntity renderers and packet receivers. ^/
+/** Fabric client entrypoint: registers HBM menu screens, BlockEntity renderers and packet receivers. */
 public class FabricClientInit implements ClientModInitializer {
 
     @Override
@@ -66,11 +66,11 @@ public class FabricClientInit implements ClientModInitializer {
         HbmClientRegistrations.registerBlockColors();
 //? if <26.1 {
 
-        /^net.fabricmc.fabric.api.resource.ResourceManagerHelper
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper
                 .get(net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
                 .registerReloadListener(new net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener() {
                     @Override
-                    public net.minecraft.resources.Identifier getFabricId() {
+                    public net.minecraft.resources.ResourceLocation getFabricId() {
                         return dev.golem.core.Ids.of(
                                 com.hbm.Constants.MOD_ID, "machine_item_models");
                     }
@@ -88,7 +88,7 @@ public class FabricClientInit implements ClientModInitializer {
                         .forEach(e -> net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry.INSTANCE
                                 .register(e.getValue(), (stack, mode, poseStack, buffers, light, overlay) ->
                                         com.hbm.client.render.MachineItemRenderers.render(stack, mode, poseStack, buffers, light, overlay))));
-        ^///?}
+        //?}
 
         // Hazard tooltips (radioactive/hot/etc. traits on items).
         dev.golem.core.client.Tooltips.onItemTooltip((stack, lines) -> {
@@ -97,4 +97,4 @@ public class FabricClientInit implements ClientModInitializer {
         });
     }
 }
-*///?}
+//?}

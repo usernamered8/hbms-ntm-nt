@@ -2,7 +2,7 @@ plugins {
     id("dev.kikugie.stonecutter")
 }
 
-stonecutter active "26.1-neoforge" /* [SC] DO NOT EDIT */
+stonecutter active "1.20.1-fabric" /* [SC] DO NOT EDIT */
 
 // Builds every node in one invocation. Stonecutter 0.9 replaced the old `registerChiseled` API with
 // task aggregation: `stonecutter.tasks.named` returns a lazy collection of that task across all nodes.
@@ -69,7 +69,7 @@ stonecutter parameters {
             replace("Blocks.SHORT_GRASS)", "Blocks.GRASS)")
         }
         string(current.parsed < "1.21.1") {
-            // Sound events became Holders. The trailing comma keeps the mapping injective — without it
+            // Sound events became Holders. The trailing comma keeps the mapping injective вЂ” without it
             // the older spelling is a strict prefix of the newer one, which is the shape that produced
             // the `Identifier` mess.
             replace("SoundEvents.GENERIC_EXPLODE.value(),", "SoundEvents.GENERIC_EXPLODE,")
@@ -90,7 +90,7 @@ stonecutter parameters {
             replace("net.minecraft.client.renderer.rendertype.RenderType", "net.minecraft.client.renderer.RenderType")
         }
         // Vanilla renames between 1.21.1 and 26.1. Each string below is distinctive enough that a
-        // substring swap cannot hit an unrelated symbol — the lesson from "Identifier", which had to
+        // substring swap cannot hit an unrelated symbol вЂ” the lesson from "Identifier", which had to
         // become a helper because it appeared inside HBM's own class names.
         string(current.parsed < "26.1") {
             replace("getMinY()", "getMinBuildHeight()")
@@ -154,3 +154,4 @@ stonecutter parameters {
     }
 
 }
+

@@ -16,7 +16,7 @@ import dev.golem.core.data.DataIn;
 import dev.golem.core.data.DataOut;
 import dev.golem.core.world.Compat;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -130,7 +130,7 @@ public class TileEntityMachinePumpElectric extends TileEntityMachineBase
     @Override public FluidTankNTM[] getAllTanks() { return new FluidTankNTM[]{water}; }
 
     @Override
-    public void serialize(RegistryFriendlyByteBuf buf) {
+    public void serialize(FriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeBoolean(isOn);
         buf.writeBoolean(onGround);
@@ -139,7 +139,7 @@ public class TileEntityMachinePumpElectric extends TileEntityMachineBase
     }
 
     @Override
-    public void deserialize(RegistryFriendlyByteBuf buf) {
+    public void deserialize(FriendlyByteBuf buf) {
         super.deserialize(buf);
         isOn = buf.readBoolean();
         onGround = buf.readBoolean();

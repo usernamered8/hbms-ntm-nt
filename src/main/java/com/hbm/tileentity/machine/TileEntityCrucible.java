@@ -22,7 +22,7 @@ import dev.golem.core.world.Effects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.LivingEntity;
@@ -552,7 +552,7 @@ public class TileEntityCrucible extends TileEntityMachineBase implements MenuPro
     // --- sync (BufPacket) + persistence (1.12.2 keys) ---
 
     @Override
-    public void serialize(RegistryFriendlyByteBuf buf) {
+    public void serialize(FriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeInt(progress);
         buf.writeInt(heat);
@@ -577,7 +577,7 @@ public class TileEntityCrucible extends TileEntityMachineBase implements MenuPro
     }
 
     @Override
-    public void deserialize(RegistryFriendlyByteBuf buf) {
+    public void deserialize(FriendlyByteBuf buf) {
         super.deserialize(buf);
         progress = buf.readInt();
         heat = buf.readInt();

@@ -11,8 +11,8 @@ import dev.golem.core.rei.ReiCommonPlugin;
  * only: {@code @REIPluginCommon} on Forge-likes, the {@code rei_common} entrypoint on Fabric.
  */
 //? if forgelike {
-@me.shedaniel.rei.forge.REIPluginCommon
-//?}
+/*@me.shedaniel.rei.forge.REIPluginCommon
+*///?}
 public final class HbmReiCommonPlugin extends ReiCommonPlugin {
 
     public HbmReiCommonPlugin() {

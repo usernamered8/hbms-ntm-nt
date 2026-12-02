@@ -2,7 +2,7 @@ package com.hbm.handler.jei;
 
 //? if jei && fabric {
 
-/*import com.hbm.Constants;
+import com.hbm.Constants;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IExtraIngredientRegistration;
@@ -12,21 +12,21 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
-/^*
+/**
  * Fabric {@code @JeiPlugin} entrypoint. Thin by design, all category/recipe/catalyst logic lives in
  * {@link HbmJeiPluginCommon} (compiled against {@code jei-*-common-api}), so both loaders share it and only
  * the annotated entrypoint is per-module (JEI discovers {@code @JeiPlugin} by classpath annotation scan,
  * and the loader APIs differ). Mirrors the {@code HbmClient}/{@code HbmClientNeoForge} split.
- ^/
+ */
 @JeiPlugin
 public class HbmJeiPluginFabric implements IModPlugin {
 
-    private static final Identifier UID = dev.golem.core.Ids.of(Constants.MOD_ID, "jei_plugin");
+    private static final ResourceLocation UID = dev.golem.core.Ids.of(Constants.MOD_ID, "jei_plugin");
 
     @Override
-    public Identifier getPluginUid() {
+    public ResourceLocation getPluginUid() {
         return UID;
     }
 
@@ -70,4 +70,4 @@ public class HbmJeiPluginFabric implements IModPlugin {
         HbmJeiPluginCommon.onRuntimeAvailable(runtime);
     }
 }
-*///?}
+//?}

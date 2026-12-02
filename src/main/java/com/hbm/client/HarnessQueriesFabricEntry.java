@@ -1,9 +1,9 @@
 package com.hbm.client;
 
 //? if fabric {
-/*import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.api.ClientModInitializer;
 
-/^* Fabric's client entrypoint for the harness queries; release jars drop the class and its line in fabric.mod.json. ^/
+/** Fabric's client entrypoint for the harness queries; release jars drop the class and its line in fabric.mod.json. */
 public final class HarnessQueriesFabricEntry implements ClientModInitializer {
 
     @Override
@@ -11,4 +11,4 @@ public final class HarnessQueriesFabricEntry implements ClientModInitializer {
         HbmHarnessQueries.registerAll();
     }
 }
-*///?}
+//?}

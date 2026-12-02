@@ -19,7 +19,7 @@ import dev.golem.core.world.Compat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
@@ -268,7 +268,7 @@ public class TileEntityPASource extends TileEntityCooledBase
     // --- sync + save ---
 
     @Override
-    public void serialize(RegistryFriendlyByteBuf buf) {
+    public void serialize(FriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeInt(debugSpeed);
         buf.writeByte(this.state.ordinal());
@@ -276,7 +276,7 @@ public class TileEntityPASource extends TileEntityCooledBase
     }
 
     @Override
-    public void deserialize(RegistryFriendlyByteBuf buf) {
+    public void deserialize(FriendlyByteBuf buf) {
         super.deserialize(buf);
         debugSpeed = buf.readInt();
         state = PAState.VALUES[Mth.clamp(buf.readByte(), 0, PAState.VALUES.length - 1)];

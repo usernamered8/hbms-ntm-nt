@@ -1,13 +1,13 @@
 package com.hbm.client;
 
 //? if neoforge {
-import com.hbm.Constants;
+/*import com.hbm.Constants;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLConstructModEvent;
 
-/** Registers the HBM harness queries on the client. Found by annotation, so release jars hold no call to it. */
+/^* Registers the HBM harness queries on the client. Found by annotation, so release jars hold no call to it. ^/
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class HarnessQueriesSetup {
 
@@ -18,7 +18,7 @@ public final class HarnessQueriesSetup {
         HbmHarnessQueries.registerAll();
     }
 }
-//?} elif forge {
+*///?} elif forge {
 /*import com.hbm.Constants;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

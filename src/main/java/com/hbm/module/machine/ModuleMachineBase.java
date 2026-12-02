@@ -13,7 +13,7 @@ import com.hbm.inventory.recipes.loader.GenericRecipe;
 import com.hbm.inventory.recipes.loader.GenericRecipes;
 import com.hbm.items.machine.ItemBlueprints;
 import dev.golem.core.world.ItemStacks;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -356,13 +356,13 @@ public abstract class ModuleMachineBase {
 
     // Sync + persistence
 
-    public void serialize(RegistryFriendlyByteBuf buf) {
+    public void serialize(FriendlyByteBuf buf) {
         buf.writeDouble(progress);
         buf.writeBoolean(restrictedMode);
         buf.writeUtf(recipe);
     }
 
-    public void deserialize(RegistryFriendlyByteBuf buf) {
+    public void deserialize(FriendlyByteBuf buf) {
         this.progress = buf.readDouble();
         this.restrictedMode = buf.readBoolean();
         this.recipe = buf.readUtf();

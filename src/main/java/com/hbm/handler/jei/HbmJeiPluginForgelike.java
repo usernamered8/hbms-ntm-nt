@@ -2,7 +2,7 @@ package com.hbm.handler.jei;
 
 //? if jei && forgelike {
 
-import com.hbm.Constants;
+/*import com.hbm.Constants;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IExtraIngredientRegistration;
@@ -12,9 +12,9 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
-/**
+/^*
  * The Forge-like {@code @JeiPlugin} entrypoint, shared by NeoForge and Forge. Thin by design, all
  * category/recipe/catalyst logic lives in {@link HbmJeiPluginCommon} (compiled against
  * {@code jei-*-common-api}), so every loader shares it and only the annotated entrypoint is per-module.
@@ -27,17 +27,17 @@ import net.minecraft.resources.Identifier;
  * <p>On Forge 1.20.1 the class also opts out of "REI Plugin Compatibilities", which runs JEI plugins inside REI when
  * JEI is absent: HBM has a native REI plugin ({@code com.hbm.handler.rei}), and both would list every category twice.
  * That mod exists for no later target.
- */
+ ^/
 //? if forge {
-/*@me.shedaniel.rei.plugincompatibilities.api.REIPluginCompatIgnore
-*///?}
+/^@me.shedaniel.rei.plugincompatibilities.api.REIPluginCompatIgnore
+^///?}
 @JeiPlugin
 public class HbmJeiPluginForgelike implements IModPlugin {
 
-    private static final Identifier UID = dev.golem.core.Ids.of(Constants.MOD_ID, "jei_plugin");
+    private static final ResourceLocation UID = dev.golem.core.Ids.of(Constants.MOD_ID, "jei_plugin");
 
     @Override
-    public Identifier getPluginUid() {
+    public ResourceLocation getPluginUid() {
         return UID;
     }
 
@@ -81,4 +81,4 @@ public class HbmJeiPluginForgelike implements IModPlugin {
         HbmJeiPluginCommon.onRuntimeAvailable(runtime);
     }
 }
-//?}
+*///?}

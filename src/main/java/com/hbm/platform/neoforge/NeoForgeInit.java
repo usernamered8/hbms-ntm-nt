@@ -2,7 +2,7 @@ package com.hbm.platform.neoforge;
 
 //? if neoforge {
 
-import com.hbm.Constants;
+/*import com.hbm.Constants;
 import com.hbm.creativetabs.ModTabs;
 import dev.golem.core.registry.RegistryObject;
 
@@ -88,4 +88,4 @@ public class NeoForgeInit {
         ModTabs.accept(event.getTabKey(), event::accept);
     }
 }
-//?}
+*///?}

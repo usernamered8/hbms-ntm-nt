@@ -16,8 +16,8 @@ import dev.golem.core.rei.ReiClientPlugin;
  * second time in REI.
  */
 //? if forgelike {
-@me.shedaniel.rei.forge.REIPluginClient
-//?}
+/*@me.shedaniel.rei.forge.REIPluginClient
+*///?}
 public final class HbmReiClientPlugin extends ReiClientPlugin {
 
     public HbmReiClientPlugin() {

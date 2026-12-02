@@ -1,14 +1,14 @@
 package com.hbm.gametest;
 
 //? if neoforge {
-import com.hbm.Constants;
+/*import com.hbm.Constants;
 import dev.golem.core.gametest.GameTests;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLConstructModEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
-/** Declares the GameTest suites while mods construct and hands them to NeoForge. Found by annotation, so release jars hold no call to it. */
+/^* Declares the GameTest suites while mods construct and hands them to NeoForge. Found by annotation, so release jars hold no call to it. ^/
 @EventBusSubscriber(modid = Constants.MOD_ID)
 public final class GameTestSetup {
 
@@ -24,7 +24,7 @@ public final class GameTestSetup {
         for (GameTests.Suite suite : HbmGameTestSuites.all()) GameTests.register(event, suite);
     }
 }
-//?} elif forge {
+*///?} elif forge {
 /*import com.hbm.Constants;
 import dev.golem.core.gametest.GameTests;
 import net.minecraftforge.event.RegisterGameTestsEvent;
