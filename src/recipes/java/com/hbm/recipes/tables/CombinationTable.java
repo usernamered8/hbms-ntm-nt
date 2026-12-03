@@ -94,7 +94,7 @@ public final class CombinationTable extends RecipeSource<Row> {
     private void put(AStack input, Pair output) {
         String id = input instanceof TagStack tag ? tag.tag.location().getPath().replace('/', '_')
                 : BuiltInRegistries.ITEM.getKey(((ComparableStack) input).item).getPath();
-        register(id, new Row(input, Optional.ofNullable(output.item()).map(stack -> ItemSpec.of(stack).getOrThrow()),
+        register(id, new Row(input, Optional.ofNullable(output.item()).map(stack -> ItemSpec.of(stack).result().orElseThrow()),
                 Optional.ofNullable(output.fluid()), nextOrder()));
     }
 

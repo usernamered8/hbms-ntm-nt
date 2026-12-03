@@ -31,7 +31,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -280,7 +280,7 @@ public final class ShredderTable extends RecipeSource<Row> {
     }
 
     private static String id(Item item) {
-        Identifier id = BuiltInRegistries.ITEM.getKey(item);
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         return id.getNamespace().equals("minecraft") ? "minecraft_" + id.getPath() : id.getPath();
     }
 

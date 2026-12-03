@@ -471,29 +471,31 @@ tasks.matching { it.name == "runGametest" }.configureEach {
     doFirst { delete(layout.projectDirectory.dir("runs/gametest/world")) }
 }
 
-tasks.processResources {
-    val props = mapOf(
-        "mod_id" to modId,
-        "mod_name" to prop("mod.name"),
-        "mod_version" to prop("mod.version"),
-        "mod_author" to prop("mod.author"),
-        "mod_license" to prop("mod.license"),
-        "mod_credits" to prop("mod.credits"),
-        "mod_description" to prop("mod.description").replace("\n", "\\n"),
-        "minecraft_range" to prop("deps.minecraft_range"),
-        "golemcore_version" to prop("deps.golemcore"),
-        "fabric_loader" to prop("deps.fabric_loader"),
-        "java_version" to javaVersion.toString(),
-        "mixin_compatibility" to if (javaVersion <= 17) "JAVA_17" else "JAVA_21",
-        "pack_format" to prop("pack_format"),
-        "pack_format_entry" to packFormatEntry,
-        // MixinSpecialModelRenderers targets a class that only exists on 26.1, and is compiled out
-        // below it. A mixin config may not name a class that is absent from the jar — Mixin fails the
-        // whole config at PREPARE — so the entry is filtered here in step with the Stonecutter guard.
-        "fabric_client_mixins" to if (modernRendering) "\"MixinSpecialModelRenderers\", \"MixinItemModels\"" else "",
-    )
-    inputs.properties(props)
-    filesMatching(listOf("fabric.mod.json", "pack.mcmeta", "*.mixins.json")) { expand(props) }
+/** The node's resource templating, shared by the mod's resources and the recipe generator's copy of them. */
+val resourceProps = mapOf(
+    "mod_id" to modId,
+    "mod_name" to prop("mod.name"),
+    "mod_version" to prop("mod.version"),
+    "mod_author" to prop("mod.author"),
+    "mod_license" to prop("mod.license"),
+    "mod_credits" to prop("mod.credits"),
+    "mod_description" to prop("mod.description").replace("\n", "\\n"),
+    "minecraft_range" to prop("deps.minecraft_range"),
+    "golemcore_version" to prop("deps.golemcore"),
+    "fabric_loader" to prop("deps.fabric_loader"),
+    "java_version" to javaVersion.toString(),
+    "mixin_compatibility" to if (javaVersion <= 17) "JAVA_17" else "JAVA_21",
+    "pack_format" to prop("pack_format"),
+    "pack_format_entry" to packFormatEntry,
+    // MixinSpecialModelRenderers targets a class that only exists on 26.1, and is compiled out
+    // below it. A mixin config may not name a class that is absent from the jar — Mixin fails the
+    // whole config at PREPARE — so the entry is filtered here in step with the Stonecutter guard.
+    "fabric_client_mixins" to if (modernRendering) "\"MixinSpecialModelRenderers\", \"MixinItemModels\"" else "",
+)
+
+fun ProcessResources.expandModResources() {
+    inputs.properties(resourceProps)
+    filesMatching(listOf("fabric.mod.json", "pack.mcmeta", "*.mixins.json")) { expand(resourceProps) }
     // Only Forge generates a refmap; naming an absent one leaves the jar pointing at a file it lacks.
     filesMatching("*.mixins.json") { filter { if (it.trimStart().startsWith("\"refmap\"")) null else it } }
     // The Sable integration's entry points, only on nodes that declare Sable. Appended by line rather than templated,
@@ -529,6 +531,8 @@ tasks.processResources {
         "data/$modId/neoforge/**", "data/$modId/forge/**", "data/neoforge/**")
 }
 
+tasks.processResources { expandModResources() }
+
 tasks.jar {
     from(files(rootProject.file("LICENSE"), rootProject.file("LICENSE.LESSER"), rootProject.file("CREDITS.txt"))) { rename { "${it}_${prop("mod.id")}" } }
 }
@@ -557,7 +561,7 @@ apply(from = rootProject.file("../Golem-Core/gradle/mod/legacy-assets.gradle.kts
 // HBM's own item-model resource checks; after legacy-assets, whose parentModelOf export they read.
 apply(from = rootProject.file("gradle/asset-checks.gradle.kts"))
 apply(from = rootProject.file("../Golem-Core/gradle/mod/dejson.gradle.kts"))
-// HBM's machine recipe tables, generated from src/recipes on 26.1 NeoForge (build.neoforge.gradle.kts); see the script.
+// HBM's machine recipe tables, generated from src/recipes on this node's runGenerateData; see the script.
 apply(from = rootProject.file("../Golem-Core/gradle/mod/generated-data.gradle.kts"))
 
 apply(from = rootProject.file("../Golem-Core/gradle/mod/mixin-validation.gradle.kts"))
@@ -591,5 +595,73 @@ if (propOrNull("kubejs.run") == "true" && propOrNull("deps.kubejs") != null) {
             into(layout.projectDirectory.dir("runs/$run/kubejs"))
         }
         tasks.matching { it.name in tasksOfRun }.configureEach { dependsOn(copy) }
+    }
+}
+
+// Machine recipe tables, written in Java (src/recipes: one transliteration of 1.7's registerDefaults() per table, listed
+// in com.hbm.recipes.HbmDataSources) and generated into datapack files on this node by Golem Core's DataGenerator in a
+// headless server run. The NeoForge buildscript declares the same run on 26.1; here it is a Loom server run over a
+// dedicated source set, so the packed data always matches this node's code. Every node's processResources depends on the
+// run and packs its output (../Golem-Core/gradle/mod/generated-data.gradle.kts), so nothing is ever run by hand.
+val generatedDataRoot = rootProject.layout.buildDirectory.dir("generated/data")
+val mainSourceSet = sourceSets.getByName("main")
+val recipes = sourceSets.create("recipes") {
+    java.setSrcDirs(listOf(rootProject.file("src/recipes/java")))
+    resources.setSrcDirs(listOf<File>())
+    compileClasspath += mainSourceSet.compileClasspath + mainSourceSet.output.classesDirs
+}
+configurations["recipesRuntimeClasspath"].extendsFrom(configurations.runtimeClasspath.get())
+// One mod group for the run: HBM's classes plus the table sources. The resources are the mod's source folders and
+// Dejson's output, templated the same way, but not processResources itself, whose output includes the generated tables
+// and would make the run depend on its own product.
+recipes.output.dir(mapOf("builtBy" to tasks.named("compileJava")), mainSourceSet.java.destinationDirectory)
+tasks.named<ProcessResources>("processRecipesResources") {
+    dependsOn(tasks.named("stonecutterGenerate"), tasks.named("dejsonGenerate"))
+    from(provider { mainSourceSet.resources.srcDirs })
+    from(layout.buildDirectory.dir("generated/dejson"))
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    expandModResources()
+}
+recipes.runtimeClasspath = recipes.output + configurations["recipesRuntimeClasspath"]
+tasks.named<JavaCompile>("compileRecipesJava") { options.release = javaVersion }
+
+loom {
+    runs {
+        // The generator halts the server as soon as it has started and written every row, before any test runs, so the
+        // filter matches nothing. A fresh world every run, like the GameTest server.
+        register("generateData") {
+            server()
+            source(recipes)
+            configName = "Fabric Generate Data ($mcVersion)"
+            ideConfigGenerated(false)
+            runDir = "runs/generatedata"
+            vmArg("-Dgolem.data.output=${generatedDataRoot.get().asFile.absolutePath}")
+            vmArg("-Dgolem.data.sources=com.hbm.recipes.HbmDataSources,com.hbm.recipes.MinecraftDataSources")
+            vmArg("-Dgolem.gametest.filter=^$")
+        }
+    }
+}
+
+tasks.matching { it.name == "runGenerateData" }.configureEach {
+    group = "build"
+    description = "Generates the machine recipe tables from src/recipes into build/generated/data."
+    inputs.files(recipes.output.classesDirs, mainSourceSet.output.classesDirs).withNormalizer(ClasspathNormalizer::class.java)
+    outputs.dir(generatedDataRoot)
+    outputs.cacheIf { false }
+    // The halted server's exit code means nothing; the manifest is written last, only once every row was encoded.
+    (this as? JavaExec)?.isIgnoreExitValue = true
+    val manifest = generatedDataRoot.map { it.file("manifest.txt") }
+    doFirst {
+        delete(manifest)
+        delete(layout.projectDirectory.dir("runs/generatedata/world"))
+        // Loom's server run refuses to start without an accepted EULA; the generator's world is a throwaway.
+        val runDir = layout.projectDirectory.dir("runs/generatedata").asFile
+        runDir.mkdirs()
+        File(runDir, "eula.txt").writeText("eula=true\n")
+    }
+    doLast {
+        check(manifest.get().asFile.isFile) {
+            "$path wrote no ${manifest.get().asFile.name}: the generator never finished. Read the run's output above."
+        }
     }
 }

@@ -47,6 +47,6 @@ public final class BreederTable extends RecipeSource<Row> {
     /** 1.7 {@code recipes.put(input, recipe)}; the id is the input's item name. */
     private void put(ComparableStack input, BreederRecipe recipe) {
         register(BuiltInRegistries.ITEM.getKey(input.item).getPath(),
-                new Row(input.item, ItemSpec.of(recipe.output()).getOrThrow(), recipe.flux(), nextOrder()));
+                new Row(input.item, ItemSpec.of(recipe.output()).result().orElseThrow(), recipe.flux(), nextOrder()));
     }
 }

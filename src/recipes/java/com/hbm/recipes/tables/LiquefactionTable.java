@@ -22,7 +22,7 @@ import com.hbm.items.ModOilItems;
 import dev.golem.core.world.RecipeSource;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -86,7 +86,7 @@ public final class LiquefactionTable extends RecipeSource<Row> {
 
         // plant gunk
         put(new ComparableStack(Items.WHEAT_SEEDS),             new FluidStack(50, Fluids.SEEDSLURRY));
-        put(new ComparableStack(Item.byBlock(Blocks.SHORT_GRASS)), new FluidStack(100, Fluids.SEEDSLURRY));     // tallgrass:1
+        put(new ComparableStack(Item.byBlock(Blocks.GRASS)), new FluidStack(100, Fluids.SEEDSLURRY));     // tallgrass:1
         put(new ComparableStack(Items.FERN),                    new FluidStack(100, Fluids.SEEDSLURRY));        // tallgrass:2
         put(new ComparableStack(Items.VINE),                    new FluidStack(100, Fluids.SEEDSLURRY));
     }
@@ -103,12 +103,12 @@ public final class LiquefactionTable extends RecipeSource<Row> {
     }
 
     private static String id(TagKey<Item> tag) {
-        Identifier location = tag.location();
+        ResourceLocation location = tag.location();
         return "tag_" + location.getNamespace() + "_" + location.getPath().replace('/', '_');
     }
 
     private static String id(Item item) {
-        Identifier location = BuiltInRegistries.ITEM.getKey(item);
+        ResourceLocation location = BuiltInRegistries.ITEM.getKey(item);
         return location.getNamespace().equals("minecraft") ? location.getPath() : location.getNamespace() + "_" + location.getPath();
     }
 }

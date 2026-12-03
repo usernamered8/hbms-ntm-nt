@@ -127,6 +127,6 @@ public final class ParticleAcceleratorTable extends RecipeSource<Row> {
     }
 
     private static ItemSpec spec(ItemStack stack) {
-        return ItemSpec.of(stack).getOrThrow();
+        return ItemSpec.of(stack).result().orElseThrow();
     }
 }

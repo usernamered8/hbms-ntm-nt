@@ -30,7 +30,7 @@ public final class FalloutTransformSource extends DataSource<TransformFile> {
     }
 
     private static Block block(String id) {
-        return BuiltInRegistries.BLOCK.getValue(Ids.parse(id));
+        return BuiltInRegistries.BLOCK.get(Ids.parse(id));
     }
 
     private static TagKey<Block> tag(String id) {

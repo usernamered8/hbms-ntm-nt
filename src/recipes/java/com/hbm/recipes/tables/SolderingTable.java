@@ -328,7 +328,7 @@ public final class SolderingTable extends RecipeSource<Row> {
     /** 1.7 {@code recipes.add(recipe)}; the id is the output's item name. */
     private void add(SolderingRecipe recipe) {
         register(BuiltInRegistries.ITEM.getKey(recipe.output().getItem()).getPath() + suffix,
-                new Row(ItemSpec.of(recipe.output()).getOrThrow(), recipe.duration(), recipe.consumption(),
+                new Row(ItemSpec.of(recipe.output()).result().orElseThrow(), recipe.duration(), recipe.consumption(),
                         Optional.ofNullable(recipe.fluid()), List.of(recipe.toppings()), List.of(recipe.pcb()),
                         List.of(recipe.solder()), requires, nextOrder()));
     }

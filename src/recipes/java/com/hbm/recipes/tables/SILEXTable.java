@@ -28,7 +28,7 @@ import dev.golem.core.world.RecipeSource;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -726,7 +726,7 @@ public final class SILEXTable extends RecipeSource<Row> {
     }
 
     private static String path(Item item) {
-        Identifier id = BuiltInRegistries.ITEM.getKey(item);
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         return id.getNamespace().equals("minecraft") ? "minecraft_" + id.getPath() : id.getPath();
     }
 

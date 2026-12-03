@@ -493,7 +493,7 @@ public final class AmmoPressTable extends RecipeSource<Row> {
         }
         List<Optional<AStack>> grid = new ArrayList<>();
         for (AStack stack : recipe.input()) grid.add(Optional.ofNullable(stack));
-        register(id, new Row(ItemSpec.of(recipe.output()).getOrThrow(), grid, nextOrder()));
+        register(id, new Row(ItemSpec.of(recipe.output()).result().orElseThrow(), grid, nextOrder()));
     }
 
     /** 1.7 {@code DictFrame.fromOne(ModItems.ammo_standard, type, count)}. */

@@ -991,7 +991,7 @@ public final class AnvilConstructionTable extends RecipeSource<ConstructionRow> 
         String id = explicitId != null ? explicitId : id(recipe);
         if (!ids.add(id)) throw new IllegalStateException("two anvil rows " + id);
         List<OutputRow> outputs = new ArrayList<>();
-        for (AnvilOutput out : recipe.output) outputs.add(new OutputRow(ItemSpec.of(out.stack).getOrThrow(), out.chance));
+        for (AnvilOutput out : recipe.output) outputs.add(new OutputRow(ItemSpec.of(out.stack).result().orElseThrow(), out.chance));
         OverlayType overlay = recipe.getOverlay();
         register(id, new ConstructionRow(List.copyOf(recipe.input), outputs, recipe.tierLower,
                 recipe.tierUpper == -1 ? Optional.empty() : Optional.of(recipe.tierUpper),
@@ -1017,7 +1017,7 @@ public final class AnvilConstructionTable extends RecipeSource<ConstructionRow> 
 
     /** An {@code hbm:} item by name, for the 1.7 metadata families the port registers one item per type. */
     private static Item item(String path) {
-        Item item = BuiltInRegistries.ITEM.getValue(Ids.of("hbm", path));
+        Item item = BuiltInRegistries.ITEM.get(Ids.of("hbm", path));
         if (item == Items.AIR) throw new IllegalStateException("anvil recipe item hbm:" + path + " is not registered");
         return item;
     }

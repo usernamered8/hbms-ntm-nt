@@ -96,6 +96,6 @@ public final class AnnihilatorTable extends RecipeSource<Row> {
     }
 
     private static List<MilestoneRow> milestones(AnnihilatorRecipe recipe) {
-        return List.of(new MilestoneRow(recipe.amount(), ItemSpec.of(recipe.payout()).getOrThrow()));
+        return List.of(new MilestoneRow(recipe.amount(), ItemSpec.of(recipe.payout()).result().orElseThrow()));
     }
 }

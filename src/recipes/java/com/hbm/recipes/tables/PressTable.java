@@ -96,7 +96,7 @@ public final class PressTable extends RecipeSource<Row> {
     /** 1.7 {@code recipes.put(new Pair(in, type), out)}; the id is the output's item name. */
     private void makeRecipe(StampType type, AStack in, ItemStack out) {
         register(BuiltInRegistries.ITEM.getKey(out.getItem()).getPath(),
-                new Row(type, in, ItemSpec.of(out).getOrThrow(), nextOrder()));
+                new Row(type, in, ItemSpec.of(out).result().orElseThrow(), nextOrder()));
     }
 
     /**

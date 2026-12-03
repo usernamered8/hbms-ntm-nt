@@ -102,7 +102,7 @@ public final class AnvilSmithingTable extends RecipeSource<SmithingRow> {
             id = id + "_" + BuiltInRegistries.ITEM.getKey(((ComparableStack) recipe.left()).item).getPath();
             ids.add(id);
         }
-        register(id, new SmithingRow(recipe.tier(), ItemSpec.of(recipe.output()).getOrThrow(), recipe.left(), recipe.right(),
+        register(id, new SmithingRow(recipe.tier(), ItemSpec.of(recipe.output()).result().orElseThrow(), recipe.left(), recipe.right(),
                 recipe.hot(), false, position++));
     }
 

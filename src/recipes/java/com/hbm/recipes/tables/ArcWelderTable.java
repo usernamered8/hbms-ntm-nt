@@ -138,7 +138,7 @@ public final class ArcWelderTable extends RecipeSource<Row> {
 
     private void add(String id, ArcWelderRecipe recipe) {
         register(id, new Row(List.of(recipe.ingredients()), Optional.ofNullable(recipe.fluid()),
-                ItemSpec.of(recipe.output()).getOrThrow(), recipe.duration(), recipe.consumption(), nextOrder()));
+                ItemSpec.of(recipe.output()).result().orElseThrow(), recipe.duration(), recipe.consumption(), nextOrder()));
     }
 
     /** 1.7 {@code new ItemStack(ModItems.wire_dense / plate_welded, 1, mat.id)}: the autogen item of that shape. */
