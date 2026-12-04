@@ -41,6 +41,7 @@
 | `config.md` | ключи и значения `HBMConfig` 1.7 | 343 ключа, 0 расхождений значений; 33 отсутствующих — с обоснованием |
 | `machines.md` | машинный конфиг 1.7 | 28 машин, 0 расхождений ключей/значений |
 | `hazards.md` | `HazardRegistry.registerItems` и ore-фреймы `OreDictManager` 1.7 | предметы: 380 регистраций, 0 расхождений; ore-фреймы: 38/38, 0 расхождений |
+| `recipes.md` | 53 класса рецептов 1.7 против data-driven таблиц порта (места регистрации + развёрнутые JSON-строки) | 34 таблицы совпали по местам регистрации; 19 отличий объяснены (хелперы веток/автогена/циклов, port-only raw-руды); 0 unresolved |
 
 ## Осознанные отклонения порта (не пропуски контента)
 
@@ -61,9 +62,15 @@
 | `rod_zirnox_*_fuel_depleted`, `rod_zirnox_zfb_mox_depleted` | `rod_zirnox_depleted_*_fuel` | единая схема имён ZIRNOX |
 | — | `ore_asbestos_deepslate` | добавлен deepslate-вариант руды 1.20; опасности те же |
 | — | `powder_pb209`, `powder_pb209_tiny`, `powder_co60_tiny`, `powder_au198_tiny`, `powder_at209_tiny`, `ingot_i131`, `crystal_asbestos` | предметы из 1.12.2, которых в 1.7 нет; опасности взяты у соответствующих фреймов 1.12.2 и отмечены в `hazards.md` |
+| `crucible.steelWrought/steelPig/steelMeteoric` | нет | все три строки в 1.7 под `if(Compat.isModLoaded(Compat.MOD_GT6))`; GT6 на 1.20.1 Fabric не существует |
+| `ass.digimemer` | нет | строка 1.7 под `enableMekanismChanges && Mekanism`; интеграции с Mekanism в порте нет, ключа `enableMekanismChanges` тоже |
+| `ass.package<fluid>`/`ass.unpackage<fluid>` (цикл по жидкостям) | runtime-правило `AssemblyMachineRecipes.arrange` | жидкости — динамический реестр; пары генерируются при загрузке, а не пишутся 300 JSON-строками |
+| smithing: dusted-steel chain, 17 casting molds, cyanide, rename | `AnvilRecipes.codeSmithing` | эти рецепты в 1.7 завязаны на item data/форму, а не на пару стеков; порт держит их кодом, позиции `order` сохранены |
+| `stickWood`-ветка пилорамы | скрытая строка `stick` | `c:rods/wooden` уже содержит `minecraft:stick` и идёт первой, поэтому строка не решает; добавлена для позиции |
 
 ## Что осталось проверить
 
-- Поведение, а не только наличие: константы машин, скорости, расход, радиация, рецепты.
+- Поведение, а не только наличие: константы машин, скорости, расход, радиация (радиация/загрязнение — следующий аудит).
 - Полнота `flattened`-семейств (что каждый подтип 1.7 существует в порте).
-- Соответствие NBT/структур/конфигов.
+- NBT/структуры, worldgen/loot/advancements.
+- Полный GameTest-прогон (3850 тестов) после правок `gh195` и фиксации локали.
