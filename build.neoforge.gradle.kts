@@ -70,6 +70,9 @@ neoForge {
         register("gameTestServer") {
             type = "gameTestServer"
             gameDirectory = file("runs/gametest")
+            // 1.7 formats DODD numbers with the default locale; the tests' expected strings assume en-US.
+            systemProperty("user.language", "en")
+            systemProperty("user.country", "US")
             // -Pgametest.filter=<regex> runs only the matching test ids (see Golem's GameTests.selected).
             systemProperty("golem.gametest.filter", providers.gradleProperty("gametest.filter").orElse("").get())
         }

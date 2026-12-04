@@ -32,6 +32,16 @@
 `orange1..8`, `pc1..8`, `page_of_`, `structure_*`, `event_tester`, `obj_tester`,
 `concrete_liquid` — в 1.7 `registerBlock` закомментирован), у которых нет даже lang-записи.
 
+## Проведённые аудиты
+
+| Отчёт | Что сверено | Итог |
+|---|---|---|
+| `registry-registered.md`, `id-map.md` | id блоков/предметов 1.7 против Dejson-вывода порта | 901/981 блоков и 1501/1642 предметов с тем же id; остальное — развёрнутые метаданные или объяснённые переименования |
+| `fluids.md` | жидкости 1.7 против `FluidType` порта | 157/157 |
+| `config.md` | ключи и значения `HBMConfig` 1.7 | 343 ключа, 0 расхождений значений; 33 отсутствующих — с обоснованием |
+| `machines.md` | машинный конфиг 1.7 | 28 машин, 0 расхождений ключей/значений |
+| `hazards.md` | `HazardRegistry.registerItems` и ore-фреймы `OreDictManager` 1.7 | предметы: 380 регистраций, 0 расхождений; ore-фреймы: 38/38, 0 расхождений |
+
 ## Осознанные отклонения порта (не пропуски контента)
 
 | 1.7 | порт | почему |
@@ -45,6 +55,12 @@
 | `rtty_card`, `oc_cable_paintable` | нет | это OpenComputers-интеграция; на 1.20.1 Fabric OC нет, периферия отдаётся CC: Tweaked |
 | `fusion_shield_*` | нет | в 1.7 помечены `@Deprecated` (переделка термояда) |
 | `explosive_lenses`, `early_explosive_lenses` | `man_explosive8`, `gadget_explosive8` | id по текстуре 1.7 |
+| `cell_tritium`, `cell_sas3` (два предмета) | один `cell` + `hbm:cell_hazards` по жидкости | в 1.20 содержимое ячейки — компонент, а не отдельный id; опасности проверяются по жидкости (`hazards.md`) |
+| `nuclear_waste_long/short*` (метаданные = класс отходов) | `nuclear_waste_*_<изотоп>` | метаданные 1.7 развёрнуты в отдельные предметы; опасности совпадают по всем 8 семействам |
+| `rbmk_fuel_hep239` / `rbmk_pellet_hep239` (поля Java) | `rbmk_fuel_hep` / `rbmk_pellet_hep` | у 1.7 rod зарегистрирован под unlocalized-именем `rbmk_fuel_hep`; порт следует реальному id |
+| `rod_zirnox_*_fuel_depleted`, `rod_zirnox_zfb_mox_depleted` | `rod_zirnox_depleted_*_fuel` | единая схема имён ZIRNOX |
+| — | `ore_asbestos_deepslate` | добавлен deepslate-вариант руды 1.20; опасности те же |
+| — | `powder_pb209`, `powder_pb209_tiny`, `powder_co60_tiny`, `powder_au198_tiny`, `powder_at209_tiny`, `ingot_i131`, `crystal_asbestos` | предметы из 1.12.2, которых в 1.7 нет; опасности взяты у соответствующих фреймов 1.12.2 и отмечены в `hazards.md` |
 
 ## Что осталось проверить
 

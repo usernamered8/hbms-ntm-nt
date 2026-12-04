@@ -57,6 +57,9 @@ legacyForge {
         register("gameTestServer") {
             type = "gameTestServer"
             gameDirectory = file("runs/gametest")
+            // 1.7 formats DODD numbers with the default locale; the tests' expected strings assume en-US.
+            jvmArgument("-Duser.language=en")
+            jvmArgument("-Duser.country=US")
             // -Pgametest.filter=<regex> runs only the matching test ids (see Golem's GameTests.addLegacy).
             jvmArgument("-Dgolem.gametest.filter=${providers.gradleProperty("gametest.filter").orElse("").get()}")
         }

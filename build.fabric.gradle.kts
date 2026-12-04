@@ -460,6 +460,10 @@ loom {
             runDir = "runs/gametest"
             vmArg("-Dfabric-api.gametest")
             vmArg("-Dfabric-api.gametest.report-file=${project.file("runs/gametest/report.xml").absolutePath}")
+            // 1.7 formats DODD numbers with String.format and the default locale, so the expected strings in the
+            // tests are only stable on an en-US JVM. Pin it here instead of weakening the assertions.
+            vmArg("-Duser.language=en")
+            vmArg("-Duser.country=US")
             // -Pgametest.filter=<regex> runs only the matching test ids (see Golem's GameTests.addLegacy).
             vmArg("-Dgolem.gametest.filter=${providers.gradleProperty("gametest.filter").orElse("").get()}")
         }
