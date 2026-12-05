@@ -865,6 +865,7 @@
   "desc.screwdriver1": "Could be used instead of a fuse...",
   "digamma.playerDigamma": "Digamma exposure:",
   "digamma.playerHealth": "Digamma influence:",
+  "digamma.playerRes": "Digamma resistance:",
   "digamma.title": "DIGAMMA DIAGNOSTIC",
   "dosimeter.title": "DOSIMETER",
   "effect.hbm.radiation": "Contaminated",

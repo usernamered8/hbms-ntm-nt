@@ -838,6 +838,7 @@
   "desc.screwdriver1": "Kliknięcie prawym przyciskiem myszy rur z płynem spowoduje przełączenie trybu ekstrakcji",
   "digamma.playerDigamma": "Ekspozycja Digammy:",
   "digamma.playerHealth": "Wpływ Digammy:",
+  "digamma.playerRes": "Odporność na digamę:",
   "digamma.title": "DIAGNOSTYKA DIGAMMY",
   "dosimeter.title": "DOZYMETR",
   "effect.hbm.radiation": "Skażony",

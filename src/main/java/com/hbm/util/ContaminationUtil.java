@@ -163,7 +163,8 @@ public class ContaminationUtil {
     }
 
     public static void printDiagnosticData(Player player) {
-        double digamma = ((int) (HbmLivingProps.getDigamma(player) * 1000)) / 1000D;
+        // 1.7 printDiagnosticData: two decimals (the 1.12.2 fork used three) and a plain " " + value.
+        double digamma = ((int) (HbmLivingProps.getDigamma(player) * 100)) / 100D;
         double halflife = ((int) ((1D - Math.pow(0.5, digamma)) * 10000)) / 100D;
 
         send(player, line(ChatFormatting.DARK_PURPLE, Component.literal("===== Ϝ ")
@@ -171,7 +172,10 @@ public class ContaminationUtil {
         send(player, line(ChatFormatting.LIGHT_PURPLE, Component.translatable("digamma.playerDigamma")
                 .append(Component.literal(ChatFormatting.RED + " " + digamma + " DRX"))));
         send(player, line(ChatFormatting.LIGHT_PURPLE, Component.translatable("digamma.playerHealth")
-                .append(Component.literal(getTextColorFromPercent(halflife / 100D) + String.format(" %6.2f", halflife) + "%"))));
+                .append(Component.literal(ChatFormatting.RED + " " + halflife + "%"))));
+        // 1.7 always prints the resistance line as N/A (blue) under the LIGHT_PURPLE line
+        send(player, line(ChatFormatting.LIGHT_PURPLE, Component.translatable("digamma.playerRes")
+                .append(Component.literal(ChatFormatting.BLUE + " " + "N/A"))));
     }
 
     public static void printLungDiagnosticData(Player player) {
@@ -311,11 +315,12 @@ public class ContaminationUtil {
     }
 
     public static double getRads(Entity e) {
-        if (e instanceof IRadiationImmune)
+        // 1.7: non-living 0, then the full immunity check (mutation / class list / IRadiationImmune).
+        if (!(e instanceof LivingEntity living))
             return 0.0D;
-        if (e instanceof LivingEntity living)
-            return HbmLivingProps.getRadiation(living);
-        return 0.0D;
+        if (isRadImmune(e))
+            return 0.0D;
+        return HbmLivingProps.getRadiation(living);
     }
 
     /**

@@ -858,6 +858,7 @@
   "desc.screwdriver1": "信管の代わりに出来るかもしれない...",
   "digamma.playerDigamma": "ディガンマ被曝量：",
   "digamma.playerHealth": "ディガンマ影響度：",
+  "digamma.playerRes": "ディガンマ耐性度：",
   "digamma.title": "ディガンマ診断計",
   "dosimeter.title": "線量計",
   "effect.hbm.radiation": "汚染",

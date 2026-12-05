@@ -39,3 +39,7 @@ Thumbs.db
 ### Visual test harness (CLI lives in ../Golem-Core/harness)
 .harness/
 *.log
+
+### GameTest run artifacts
+gt-report-*.xml
+gt-split-summary.json

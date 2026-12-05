@@ -851,6 +851,7 @@
   "desc.screwdriver1": "可以用来代替保险丝……",
   "digamma.playerDigamma": "玩家F-迪伽马辐照水平:",
   "digamma.playerHealth": "玩家所受F-迪伽马辐照影响:",
+  "digamma.playerRes": "玩家F-迪伽马防护水平:",
   "digamma.title": "玩家F-迪伽马辐射自检器",
   "dosimeter.title": "剂量计",
   "effect.hbm.radiation": "辐射",

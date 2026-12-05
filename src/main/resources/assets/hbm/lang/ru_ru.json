@@ -857,6 +857,7 @@
   "desc.screwdriver1": "Может использоваться вместо предохранителя...",
   "digamma.playerDigamma": "Доза дигаммы:",
   "digamma.playerHealth": "Влияние дигаммы:",
+  "digamma.playerRes": "Сопротивление к дигамме:",
   "digamma.title": "ДИАГНОСТИКА ДИГАММЫ",
   "dosimeter.title": "ДОЗИМЕТР",
   "effect.hbm.radiation": "Излучение",

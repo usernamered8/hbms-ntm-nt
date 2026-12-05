@@ -824,6 +824,7 @@
   "desc.screwdriver1": "Facendo clic con il pulsante destro del mouse sui tubi del fluido si attiva/disattiva la modalità di estrazione",
   "digamma.playerDigamma": "Player contamination:",
   "digamma.playerHealth": "Player depletion:",
+  "digamma.playerRes": "Digamma resistance:",
   "digamma.title": "DIAGNOSTICA DIGAMMA",
   "dosimeter.title": "DOSIMETRO",
   "effect.hbm.radiation": "Contaminato",

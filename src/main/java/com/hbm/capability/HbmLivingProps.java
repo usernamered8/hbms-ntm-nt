@@ -16,6 +16,7 @@ import com.hbm.Constants;
 import com.hbm.config.RadiationConfig;
 import com.hbm.entity.EntityHbmProps;
 import com.hbm.entity.EntityHbmProps.ContaminationEffect;
+import com.hbm.entity.mob.EntityDuck;
 import com.hbm.lib.ModDamageSources;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -117,6 +118,9 @@ public class HbmLivingProps {
 
     public static void setDigamma(LivingEntity entity, double digamma) {
 
+        // 1.7 setDigamma: a duck never carries digamma
+        if (entity instanceof EntityDuck) digamma = 0D;
+
         getData(entity).setDigamma(digamma);
 
         // max health *= 0.5^digamma (the modifier value is the delta, ADD_MULTIPLIED_TOTAL)
@@ -153,6 +157,8 @@ public class HbmLivingProps {
     }
 
     public static void incrementDigamma(LivingEntity entity, double digamma) {
+        // 1.7 incrementDigamma: a duck's increment is forced to zero
+        if (entity instanceof EntityDuck) digamma = 0D;
         double dRad = getDigamma(entity) + digamma;
 
         if (dRad > 10)
