@@ -161,25 +161,40 @@ public final class ReleaseVisualsA implements Scenario {
         String fov = c.setOption("fov", "90");
         try {
             c.cmd("time set 6000");
-            c.cmd("forceload add " + (x - 32) + " " + (z - 32) + " " + (x + 32) + " " + (z + 280));
-            Fixtures.platform(c, x, Y, z + 165, 4);
+            // The cloud's tracking range is clientTrackingRange(64) = 1024 blocks, but vanilla clamps that to
+            // the server's view distance (10 chunks here = 160 blocks), and the client only keeps entities in
+            // chunks it has loaded. The old fixture stood 240 blocks off, so the client never received it and
+            // every frame was empty. Keep the camera inside both windows instead.
+            c.cmd("forceload add -96 -96 96 200");
+            Fixtures.platform(c, x, Y, z + 120, 4);
             c.teleport(x + 0.5, Y + 1, z + 0.5);
-            c.cmd("hbm torex_benchmark 2150");
-            c.teleport(x + 0.5, Y + 1, z + 165.5);
-            c.lookAt(x + 0.5, Y + 70, z + 240.5);
-            int waited = 0;
-            while (waited < 6000) {
+            // Age 0, not 2150: a late-joining client replays the cloud from birth at two simulated ticks per
+            // tick, so starting at the very end leaves it unable to catch up before the cloud's own lifetime.
+            // Replaying from the start is also the sequence a player at a real blast sees.
+            c.cmd("hbm torex_benchmark 0");
+            c.teleport(x + 0.5, Y + 1, z + 60.5);
+            c.lookAt(x + 0.5, Y + 70, z + 120.5);
+            // Keep the camera on it from birth, then jump to the last 750 ticks, where 1.7 fades every
+            // cloudlet out instead of cutting the cloud off.
+            int maxAge = 0;
+            for (int i = 0; i < 400; i++) {
                 c.waitTicks(20);
-                waited += 20;
                 JsonArray clouds = c.query("hbm_torex", new JsonObject()).getAsJsonArray("clouds");
-                JsonObject state = clouds.size() > 0 ? clouds.get(0).getAsJsonObject() : null;
-                if (state != null && state.get("ready").getAsBoolean()) break;
+                if (clouds.size() == 0) break;
+                JsonObject state = clouds.get(0).getAsJsonObject();
+                maxAge = state.get("max_age").getAsInt();
+                if (state.get("tick").getAsInt() >= maxAge - 750) break;
             }
+            System.out.println("[release-a] torex max age " + maxAge);
             for (int i = 0; i < 10; i++) {
                 JsonArray clouds = c.query("hbm_torex", new JsonObject()).getAsJsonArray("clouds");
-                String age = clouds.size() > 0 ? clouds.get(0).getAsJsonObject().get("tick").getAsString() : "gone";
-                System.out.println("[release-a] torex frame " + i + " tick " + age);
+                JsonObject state = clouds.size() > 0 ? clouds.get(0).getAsJsonObject() : null;
+                String age = state == null ? "gone" : state.get("tick").getAsString();
+                String ready = state == null ? "-" : String.valueOf(state.get("ready").getAsBoolean());
+                System.out.println("[release-a] torex frame " + i + " tick " + age + " ready " + ready
+                        + " cloudlets " + (state == null ? "-" : state.get("cloudlets").getAsString()));
                 c.screenshot(String.format("torex-%02d-tick-%s", i, age));
+                if (state == null) break;
                 c.waitTicks(70);
             }
         } finally {
