@@ -77,6 +77,7 @@
 | smithing: dusted-steel chain, 17 casting molds, cyanide, rename | `AnvilRecipes.codeSmithing` | эти рецепты в 1.7 завязаны на item data/форму, а не на пару стеков; порт держит их кодом, позиции `order` сохранены |
 | `stickWood`-ветка пилорамы | скрытая строка `stick` | `c:rods/wooden` уже содержит `minecraft:stick` и идёт первой, поэтому строка не решает; добавлена для позиции |
 | `ChunkRadiationHandlerSimple` (движок радиации 1.7 по умолчанию) | `RadiationSystemNT` (карманная модель 1.12.2) | правило пользователя: движок порта — `RadiationSystemNT`, PRISM не портирован. Прочие поверхности радиации (загрязнение, иммунитет, hazmat, ambient, трансформации, туман, ад, распад мира) сверены с X5894; подробности и все следствия — `radiation.md` |
+| oil derrick shift-click (`mergeItemStack(5, 8, true)`) | `moveItemStackTo(5, 7, true)` | в 1.7 диапазон `5..8` включает индекс 7, а это первый слот **игрока**, не машины: shift-click апгрейда в вышку не попадал вовсе. Порт заполняет два реально показанных слота (6, затем 5) и на машине останавливается. Живая проверка — `VisualContainers` |
 
 ## Что осталось проверить
 

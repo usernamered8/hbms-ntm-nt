@@ -31,9 +31,16 @@ public final class VisualContainers implements Scenario {
         List<JsonObject> well = machineSlots(c);
         Expect.that(well.size() == 7, "oil well menu must show 7 machine slots (1.7), has " + well.size());
         shiftIn(c, "hbm:upgrade_speed_1");
-        JsonObject s5 = machineSlots(c).get(5);
-        Expect.that(s5.has("id") && s5.get("id").getAsString().equals("hbm:upgrade_speed_1"),
-                "speed upgrade must land in oil well slot 5: " + s5);
+        // 1.7 passes mergeItemStack(5, 8, true), which walks 7, 6, 5 -- but menu index 7 is the first player
+        // slot, not a machine slot, so in 1.7 the shift-click never entered the machine at all. The port
+        // deliberately fills the two upgrade slots the menu shows, reverse order first, and stops there.
+        JsonObject s6 = machineSlots(c).get(6);
+        Expect.that(s6.has("id") && s6.get("id").getAsString().equals("hbm:upgrade_speed_1"),
+                "speed upgrade must land in oil well slot 6 (the port fills 6 before 5): " + s6);
+        shiftIn(c, "hbm:upgrade_speed_1");
+        JsonObject s5b = machineSlots(c).get(5);
+        Expect.that(s5b.has("id") && s5b.get("id").getAsString().equals("hbm:upgrade_speed_1"),
+                "a second speed upgrade must land in oil well slot 5: " + s5b);
         c.screenshot("00-oil-well");
         close(c);
 
