@@ -70,8 +70,13 @@ features, biome modifiers and structure sets.
 
 Every 1.7 vein is reproduced with the same count (config key and multiplier),
 size, height band and host. The one exception is `ore_copper`, which the port
-folds onto vanilla copper ore (a documented deviation: `copper_ore` is in the
-overworld's own ore generation, and 1.7 structures remap to it).
+folds onto vanilla copper ore: 1.7 placed 12 veins of size 6 at y 5..49 in stone,
+while 1.20's own `minecraft:ore_copper` (16 veins of size 10, y -16..112, plus the
+large vein variant) stays in place. HBM's `ore_copper` block does not exist; the
+1.7 structures that used it map to `minecraft:copper_ore`
+(`LegacyStructurePalette`), and every 1.7 copper smelting source still yields
+copper. That makes the ore present in the same bands while the recipes read it,
+at a higher density than 1.7: a documented deviation.
 
 ## Config keys
 
