@@ -38,6 +38,14 @@ public final class VisualSky implements Scenario {
 
             // impact: stable slot every tick
             set(c, 0.2F, 0F);
+            // The setter runs on the server and the client only learns the new dust from the impact sync
+            // packet on a later tick (1.7's PermaSyncHandler had the same latency), so wait for the client's
+            // copy to catch up before measuring "every tick stays impact".
+            for (int i = 0; i < 40; i++) {
+                c.waitTicks(1);
+                JsonObject client = c.query("hbm_impact", new JsonObject()).getAsJsonObject("client");
+                if (client.has("dust") && client.get("dust").getAsFloat() > 0F) break;
+            }
             int bad = 0;
             for (int i = 0; i < 40; i++) {
                 c.waitTicks(1);
