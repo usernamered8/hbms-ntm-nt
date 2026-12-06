@@ -15,7 +15,8 @@ features, biome modifiers and structure sets.
 - Bound to a placed feature or a structure set: **63**.
 - Keys 1.7 leaves unused itself: **21** (same keys are inert in the port).
 - Keys 1.7 reads but the port does not bind: **0**.
-- Ore veins compared: **41/42**; mismatches: **0**.
+- Ore veins compared: **41/42**; mismatches: **0**
+  (declarations plus the **41** emitted placed/configured feature files).
 - Config key/value mismatches: **0**.
 - Expected features present: **81/81** configured, **81/81** placed.
 - 1.7 dungeons: **9**; mismatches: **0**.
