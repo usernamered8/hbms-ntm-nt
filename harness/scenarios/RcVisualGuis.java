@@ -41,13 +41,29 @@ public final class RcVisualGuis implements Scenario {
         manifest.addProperty("candidates", blocks.size());
         JsonArray opened = new JsonArray();
         JsonArray noScreen = new JsonArray();
+        JsonArray noItem = new JsonArray();
         c.cmd("gamemode creative");
         c.cmd("time set 6000");
         Fixtures.platform(c, 0, Y, 0, 12);
         for (int i = from; i <= to; i++) {
             String id = blocks.get(i);
+            // Clearing the previous machine with /fill destroys it, and destroying a demolition charge
+            // detonates it (1.7's BlockChargeBase.breakBlock does exactly that), which blows a crater in
+            // the platform. Clear the air, drop any primed entity, then repair the floor before placing.
             c.cmd("fill -6 " + (Y + 1) + " -6 6 " + (Y + 12) + " 6 minecraft:air");
+            c.cmd("kill @e[type=!player]");
+            c.cmd("fill -12 " + Y + " -12 12 " + Y + " 12 minecraft:stone");
             c.waitTicks(2);
+            // A few technical blocks have no item at all (1.7 registered them as the interior cells of a
+            // door or a multiblock, setCreativeTab(null), no drop). `give` says "Unknown item" for those;
+            // detect that from the log instead of probing each id, so no Java change is needed.
+            c.markLog();
+            c.cmd("give @s " + id + " 1");
+            c.waitTicks(1);
+            if (!c.logSinceMark("Unknown item").isEmpty()) {
+                noItem.add(id);
+                continue;
+            }
             Fixtures.placeOnTop(c, id, 0, Y, 0);
             c.waitTicks(4);
             c.teleport(0.5, Y + 1, -3.5);
@@ -74,6 +90,7 @@ public final class RcVisualGuis implements Scenario {
         }
         manifest.add("opened", opened);
         manifest.add("noScreen", noScreen);
+        manifest.add("noItem", noItem);
         c.cmd("fill -6 " + (Y + 1) + " -6 6 " + (Y + 12) + " 6 minecraft:air");
         Files.writeString(c.screenshotDir().resolve("manifest.json"),
                 new GsonBuilder().setPrettyPrinting().create().toJson(manifest), StandardCharsets.UTF_8);

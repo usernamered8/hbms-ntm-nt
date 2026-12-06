@@ -368,11 +368,12 @@ public final class FinalWorldFeatures implements Scenario {
 
     void meteor(Client c) {
         c.teleport(SX + 0.5, 120, SZ + 0.5);
-        // the meteor spawns up to 100 blocks off and drifts up to ~75 more while falling: keep +-200 ticking
-        for (int[] q4 : new int[][] {{-200, -200}, {0, -200}, {-200, 0}, {0, 0}}) {
-            c.cmd("forceload add " + (SX + q4[0]) + " " + (SZ + q4[1]) + " " + (SX + q4[0] + 199) + " " + (SZ + q4[1] + 199));
-        }
-        c.waitTicks(200);
+        // The meteor spawns within 100 blocks of the sample point, so the whole +-200 area used to be forced
+        // up front. That is 676 chunks: the integrated server fell hundreds of ticks behind and the meteor
+        // ticked at a third of its real speed. Instead force only the chunks it is actually over, which is
+        // known as soon as the scheduler reports its position.
+        c.cmd("forceload remove all");
+        c.waitTicks(40);
         JsonObject before = q(c, "mode", "meteor");
         int chance = before.get("strikeChance").getAsInt();
         line(c, "meteor scheduler: strike chance " + chance + " (1.7: 360000), shower chance " + before.get("showerChance") + " (1.7: 18000)");
@@ -390,16 +391,32 @@ public final class FinalWorldFeatures implements Scenario {
         line(c, "meteor spawned at " + first);
         Expect.that(first.get("y").getAsDouble() > 300, "it starts high (1.7: y 384)");
         double lx = first.get("x").getAsDouble(), lz = first.get("z").getAsDouble(), ly = first.get("y").getAsDouble();
-        c.lookAt(lx, ly - 150, lz);
-        for (int i = 0; i < 60; i++) {
-            c.waitTicks(5);
+        int forcedCx = Integer.MIN_VALUE, forcedCz = Integer.MIN_VALUE;
+        // 1.7 falls at 0.03/tick accelerating to -2.5, so from y 384 the ground is ~650 ticks away. Wait for
+        // the entity to disappear on a real-time deadline rather than a fixed tick count, moving the forced
+        // window as it drifts.
+        long deadline = System.currentTimeMillis() + 600_000L;
+        int polls = 0;
+        while (System.currentTimeMillis() < deadline) {
+            int cx = ((int) Math.floor(lx)) >> 4, cz = ((int) Math.floor(lz)) >> 4;
+            if (cx != forcedCx || cz != forcedCz) {
+                if (forcedCx != Integer.MIN_VALUE) {
+                    c.cmd("forceload remove " + (forcedCx * 16) + " " + (forcedCz * 16) + " "
+                            + (forcedCx * 16 + 15) + " " + (forcedCz * 16 + 15));
+                }
+                c.cmd("forceload add " + ((cx - 2) * 16) + " " + ((cz - 2) * 16) + " "
+                        + ((cx + 2) * 16 + 15) + " " + ((cz + 2) * 16 + 15));
+                forcedCx = cx;
+                forcedCz = cz;
+            }
+            c.waitTicks(10);
             JsonObject now = q(c, "mode", "meteor");
             if (now.getAsJsonArray("meteors").size() == 0) break;
             JsonObject o = now.getAsJsonArray("meteors").get(0).getAsJsonObject();
             lx = o.get("x").getAsDouble();
             ly = o.get("y").getAsDouble();
             lz = o.get("z").getAsDouble();
-            if (i == 4) {
+            if (polls++ % 20 == 4) {
                 c.lookAt(lx, ly, lz);
                 c.screenshot("meteor-falling");
             }
@@ -407,11 +424,12 @@ public final class FinalWorldFeatures implements Scenario {
         line(c, "meteor last seen at " + String.format("%.1f %.1f %.1f", lx, ly, lz));
         c.waitTicks(40);
         int ix = (int) Math.floor(lx), iz = (int) Math.floor(lz);
-        Map<String, Integer> n = count(c, ix - 14, iz - 14, ix + 14, iz + 14, (int) ly - 60, (int) ly + 10, "meteor"); // it may still fall 2.5/tick through water after the last poll
+        // The crater is in the ground, not at the last airborne position: search around the surface there.
+        int iy = top(c, ix, iz).get("y").getAsInt();
+        Map<String, Integer> n = count(c, ix - 24, iz - 24, ix + 24, iz + 24, iy - 70, iy + 40, "meteor");
         line(c, "impact blocks: " + n);
         Expect.that(!n.isEmpty(), "the meteor left meteorite blocks at its impact: " + n);
-        int iy = top(c, ix, iz).get("y").getAsInt();
-        shoot(c, "meteor-impact", ix, iy - 3, iz, ix + 12.5, iy + 10, iz + 12.5);
+        shoot(c, "meteor-impact", ix, iy - 3, iz, ix + 20.5, iy + 14, iz + 20.5);
         c.cmd("forceload remove all");
     }
 
