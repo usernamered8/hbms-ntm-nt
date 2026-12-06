@@ -32,8 +32,9 @@ public final class VisualContainers implements Scenario {
         Expect.that(well.size() == 7, "oil well menu must show 7 machine slots (1.7), has " + well.size());
         shiftIn(c, "hbm:upgrade_speed_1");
         // 1.7 passes mergeItemStack(5, 8, true), which walks 7, 6, 5 -- but menu index 7 is the first player
-        // slot, not a machine slot, so in 1.7 the shift-click never entered the machine at all. The port
-        // deliberately fills the two upgrade slots the menu shows, reverse order first, and stops there.
+        // slot, not a machine slot. An empty player slot therefore wins before the machine's upgrade slots,
+        // so in 1.7 shift-clicking an upgrade usually shuffled it back into the player inventory instead of
+        // the derrick. The port deliberately fills the two upgrade slots the menu shows (6 first, then 5).
         JsonObject s6 = machineSlots(c).get(6);
         Expect.that(s6.has("id") && s6.get("id").getAsString().equals("hbm:upgrade_speed_1"),
                 "speed upgrade must land in oil well slot 6 (the port fills 6 before 5): " + s6);
