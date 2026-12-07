@@ -160,12 +160,14 @@ NTM Reloaded, NTM NEXT, NTM Continuum и Golem Core.
 
 ## Чек-лист публикации
 
-- [x] Создан проект `hbmsntmnts`, id — в `gradle.properties` (`golem.build.publish.modrinthProject`).
-- [x] Ссылки ведут на `usernamered8/hbms-ntm-nt`.
-- [ ] Jar собран из коммита, который прошёл живую проверку.
-- [ ] В `fabric.mod.json` имя **HBM's NTM New Times**, id `hbm`, лицензия GPL-3.0.
-- [ ] Указаны Golem Core, Fabric API и GemRender; для Sodium — Indium.
+- [x] Создан проект `hbmsntmnts` (id `u4PfDtZq`), id прописан в `gradle.properties`
+      (`golem.build.publish.modrinthProject`).
+- [x] Ссылки ведут на `usernamered8/hbms-ntm-nt`; иконка, описание и три скриншота загружены.
+- [x] Версия `1.0.8` (`dO0axlN5`) с релизным jar; Fabric API — required, Indium — optional.
+- [x] В `fabric.mod.json` имя **HBM's NTM New Times**, id `hbm`, лицензия GPL-3.0.
+- [ ] Модерация Modrinth: проект отправлен (`draft`, `requested_status: approved`), страница
+      станет публичной после проверки.
 - [ ] Загружены три аддона отдельными версиями (если публикуются).
-- [ ] Приложены датапак и шаблон ресурспака.
-- [ ] Проверены ссылки на аудиты и issues.
-- [ ] Публикация не начата до подтверждения живой проверки.
+- [ ] Приложены датапак и шаблон ресурспака к странице Modrinth (сейчас они только в GitHub
+      Release; на Modrinth это отдельные версии, не файлы мода).
+- [x] Проверены ссылки на аудиты и issues.

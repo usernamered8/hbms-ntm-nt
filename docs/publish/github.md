@@ -39,6 +39,11 @@ git push -u https://x-access-token:<token>@github.com/usernamered8/hbms-ntm-nt.g
 предок `main`; иначе репозиторий придётся force-push'нуть (`--force-with-lease`), что для
 пустого репозитория безопасно.
 
+**Сделано 07.12.2026:** клон был shallow (обрзан на `f668a56`), из-за чего первый push
+упал с `did not receive expected object`. Лечится `git fetch --unshallow` с апстрима;
+после него ушло 389 коммитов, репозиторий перезаписан `--force-with-lease` (там был только
+`Initial commit` с `LICENSE`).
+
 3. В настройках репозитория:
    - Description: `1:1 port of HBM's Nuclear Tech Mod 1.7.10 (X5894) to Minecraft 1.20.1 Fabric`.
    - Topics: `minecraft`, `fabric`, `hbm`, `nuclear-tech`, `1-20-1`, `mod`, `port`.
@@ -67,10 +72,15 @@ mod.issues=https://github.com/usernamered8/hbms-ntm-nt/issues
 ```
 
 3. Приложите к GitHub Release (всё, кроме мода, уже лежит в `dist/`):
-   - `versions/1.20.1-fabric/build/libs/hbm-fabric-<version>+1.20.1.jar`;
+   - **`versions/1.20.1-fabric/build/release/hbm-fabric-<version>+1.20.1.jar`** — именно
+     `build/release`, а не `build/libs`: `libs` — dev-jar с GameTest-классами и
+     intermediary-именами, `release` — тот же jar без `com/hbm/gametest/`, для игроков;
    - `dist/hbmnt-showcase-datapack.zip`;
    - `dist/HBM-NTM-New-Times-Modern-template.zip` (шаблон ресурспака);
    - `dist/hbmnt-fixed-1.0.0.jar`, `dist/hbmnt-emc-1.0.0.jar`, `dist/hbmnt-configured-1.0.0.jar`.
+
+   **Сделано 07.12.2026:** тег `1.0.8` и релиз
+   <https://github.com/usernamered8/hbms-ntm-nt/releases/tag/1.0.8> с этими шестью файлами.
 
    После правок аддонов пересоберите их (`./gradlew -p addons build`) и обновите копии в `dist/`.
 
@@ -81,9 +91,9 @@ mod.issues=https://github.com/usernamered8/hbms-ntm-nt/issues
 
 ## 5. Проверка перед публикацией
 
-- [ ] `./gradlew :1.20.1-fabric:build` проходит.
-- [ ] jar запускается в клиенте 1.20.1 Fabric с Golem Core, Fabric API и Indium (при Sodium).
-- [ ] В списке модов отображается **HBM's NTM New Times**, id остался `hbm`.
-- [ ] `mod.license=GPL-3.0`, ссылки на исходники ведут на новый репозиторий.
-- [ ] `docs/audit/live-check.md` содержит свежий прогон.
-- [ ] Страница Modrinth проверена по чек-листу `docs/publish/modrinth.md`.
+- [x] `./gradlew :1.20.1-fabric:build` проходит.
+- [x] jar запускается в клиенте 1.20.1 Fabric с Golem Core, Fabric API и Indium (при Sodium).
+- [x] В списке модов отображается **HBM's NTM New Times**, id остался `hbm`.
+- [x] `mod.license=GPL-3.0`, ссылки на исходники ведут на новый репозиторий.
+- [x] `docs/audit/live-check.md` содержит свежий прогон.
+- [x] Страница Modrinth проверена по чек-листу `docs/publish/modrinth.md`.
