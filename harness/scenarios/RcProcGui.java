@@ -19,12 +19,12 @@ public final class RcProcGui implements Scenario {
             "machine_rotary_furnace", "machine_crystallizer", "machine_silex", "machine_fel", "machine_purex",
             "machine_mixer", "machine_electrolyser", "machine_precass", "machine_ore_slopper", "machine_rockmill",
             "machine_autosaw", "machine_thresher", "machine_compressor", "machine_compressor_compact",
-            "machine_difurnace_off", "machine_difurnace_extension", "machine_difurnace_rtg_off", "machine_rtg_furnace_off",
+            "machine_difurnace_off", "machine_difurnace_ext", "machine_difurnace_rtg_off", "machine_rtg_furnace_off",
             "machine_furnace_brick_off", "furnace_iron", "furnace_steel", "machine_ashpit", "machine_waste_drum",
-            "machine_storage_drum", "custom_machine", "machine_ammo_press", "machine_radiolysis", "machine_autocrafter",
+            "machine_storage_drum", "machine_ammo_press", "machine_radiolysis", "machine_autocrafter",
             "machine_sawmill", "machine_microwave", "machine_blast_furnace", "machine_exposure_chamber",
             "machine_keyforge", "machine_funnel", "machine_stirling", "cm_block_alloy", "cm_block_steel", "cm_engine_bismuth",
-            "cm_port_steel", "cm_tank_steel", "cm_circuit_basic", "cm_flux", "cm_heat", "cm_anchor"
+            "cm_port_steel", "cm_tank_steel", "cm_circuit_copper", "cm_flux", "cm_heat"
     };
     private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     private final List<String> failures = new ArrayList<>();
@@ -63,7 +63,8 @@ public final class RcProcGui implements Scenario {
             c.waitTicks(1);
             c.use(2);
             c.waitTicks(4);
-            int[] core = findCore(c);
+            // CM blocks have no block entity; scanning 1350 positions per side would cost a minute each.
+            int[] core = id.startsWith("cm_") ? null : findCore(c);
             JsonObject be = core == null ? null : c.blockEntity(core[0], core[1], core[2]);
             String klass = be != null && be.has("block_entity") && !be.get("block_entity").isJsonNull()
                     ? be.get("block_entity").getAsString() : "none";

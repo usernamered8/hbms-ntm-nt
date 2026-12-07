@@ -102,7 +102,9 @@ public final class RcSpaceTurretMore implements Scenario {
         int hx = 30, hz = 30, tz = hz + 90;
         far(c, hx, tz);
         Fixtures.setBlock(c, hx, L, hz, "hbm:turret_himars[facing=north]");
-        c.cmd("data merge block " + hx + " " + L + " " + hz + " {power:100000L,isOn:1b,mode:1s,ammo:6,type:0,crane:0.0f}");
+        // 1.7 saved the loaded rocket as an int ("type"); the port saves enums by name (SavedIds),
+        // so the pod is "small" (the six-rocket pod), not 0.
+        c.cmd("data merge block " + hx + " " + L + " " + hz + " {power:100000L,isOn:1b,mode:1s,ammo:6,type:\"small\",crane:0.0f}");
         double start = placeGolem(c, hx, tz);
         JsonObject cmd = new JsonObject();
         JsonArray a = new JsonArray();

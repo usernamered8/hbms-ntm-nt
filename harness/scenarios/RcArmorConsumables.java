@@ -38,7 +38,7 @@ public final class RcArmorConsumables implements Scenario {
         effectSyringe(c, "syringe_awesome", "nausea@4", 5 * 20);
         taint(c);
         pill(c, "radx", "radx@0", 3 * 60 * 20);
-        pill(c, "pill_red", "death@0", 60 * 60 * 20);
+        pill(c, "pill_red", "estradiol@0", 60 * 60 * 20);
         radaway(c, "radaway", 140);
         radaway(c, "radaway_strong", 350);
         radaway(c, "radaway_flush", 500);

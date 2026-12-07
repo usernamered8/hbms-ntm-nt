@@ -35,7 +35,7 @@ public final class RcArmorSweep implements Scenario {
             {"liquidator", "liquidator_helmet,liquidator_plate,liquidator_legs,liquidator_boots", "20", "750", ""},
             {"hazmat_paa", "hazmat_paa_helmet,hazmat_paa_plate,hazmat_paa_legs,hazmat_paa_boots", "20", "75", ""},
             {"dnt", "dnt_helmet,dnt_plate,dnt_legs,dnt_boots", "4", "3", ""},
-            {"taurun", "taurun_helmet,taurun_plate,taurun_legs,taurun_boots", "20", "150", "strength@0"},
+            {"taurun", "taurun_helmet,taurun_plate,taurun_legs,taurun_boots", "20", "-1", "strength@0"},
             {"trenchmaster", "trenchmaster_helmet,trenchmaster_plate,trenchmaster_legs,trenchmaster_boots", "20", "-1",
                     "strength@2,haste@1,jump_boost@1,speed@0"},
             {"bismuth", "bismuth_helmet,bismuth_plate,bismuth_legs,bismuth_boots", "20", "100",

@@ -127,11 +127,14 @@ public final class FinalArmorSetsB implements Scenario {
         Expect.that(Math.abs((fuel0 - fuel1) - expected) <= 2, "idle drain 1 per 10 ticks: " + fuel0 + " -> "
                 + fuel1 + " over " + (t1 - t0) + " game ticks");
 
-        // damage burns damage * 50 fuel from every piece
+        // 1.7 spends a suit through InventoryPlayer.damageArmor: damage / 4 (at least 1) per piece, and
+        // ArmorFSBFueled.setDamage turns each point into `consumption` (50) fuel. A 4-damage hit is therefore
+        // 1 point per piece = 50 fuel, not 4 * 50; the idle drain may add one more on top.
         c.cmd("damage @s 4 minecraft:mob_attack");
         c.waitTicks(3);
         int fuel2 = state(c).getAsJsonObject("chest").get("fuel").getAsInt();
-        Expect.that(fuel1 - fuel2 >= 100, "a hit burnt fuel: " + fuel1 + " -> " + fuel2);
+        Expect.that(fuel1 - fuel2 >= 50, "a 4-damage hit must burn at least 50 fuel (1 point x 50): "
+                + fuel1 + " -> " + fuel2);
 
         // refuel standing on a refueler holding 100 mB of steam, three top-ups
         String steam = state(c).get("steam_id").getAsString(); // the registry name
@@ -139,6 +142,11 @@ public final class FinalArmorSetsB implements Scenario {
         Fixtures.setBlock(c, rx, Y + 1, rz, "hbm:refueler");
         c.teleport(rx + 0.5, Y + 1.1, rz + 0.5);
         c.waitTicks(5);
+        // Burn some fuel first: a full suit sits at 4 x 64 000 = 256 000 and cannot rise, so the refill has
+        // nothing to prove. 20 damage is one suit point per piece (20 / 4) = 50 fuel each; keep the hit small
+        // so the wearer survives (200 damage kills outright and the suit's state disappears).
+        c.cmd("damage @s 20 minecraft:mob_attack");
+        c.waitTicks(3);
         // the refueler tops up worn pieces in inventory order, so the whole suit's fuel is what rises
         int before = suitFuel(state(c));
         for (int i = 0; i < 3; i++) {
@@ -318,9 +326,17 @@ public final class FinalArmorSetsB implements Scenario {
         // creative: the kits hand out stacks of plutonium and uranium, and a survival player carrying them for a few
         // ticks per kit keeps enough radiation to die of it after the run
         c.cmd("gamemode creative");
+        // 1.7 ItemStarterKit: the starter kit is 18 stacks of ore-processing machines, no reactor at all.
+        // The reactors live in the 1.12.2 kits, so asserting them here would have been wrong about the target.
         openKit(c, "nuke_starter_kit");
-        Expect.that(count(c, "hbm:machine_reactor") == 1 && count(c, "hbm:machine_reactor_small") == 1,
-                "starter kit: breeding reactor + research reactor");
+        Expect.that(count(c, "hbm:machine_reactor") == 0 && count(c, "hbm:machine_reactor_small") == 0
+                        && count(c, "hbm:machine_industrial_turbine") == 2 && count(c, "hbm:machine_press") == 1
+                        && count(c, "hbm:machine_blast_furnace") == 1 && count(c, "hbm:machine_gascent") == 1
+                        && count(c, "hbm:machine_assembly_machine") == 1 && count(c, "hbm:machine_chemical_plant") == 1
+                        && count(c, "hbm:ingot_uranium") == 32 && count(c, "hbm:powder_yellowcake") == 32
+                        && count(c, "hbm:stamp_titanium_flat") == 3 && count(c, "hbm:radaway") == 8
+                        && count(c, "hbm:geiger_counter") == 1,
+                "starter kit: machines and supplies, no reactor");
         c.key("e");
         c.waitTicks(10);
         c.screenshot("60-kit-nuke-starter");
@@ -328,9 +344,12 @@ public final class FinalArmorSetsB implements Scenario {
         c.waitTicks(10);
 
         openKit(c, "nuke_advanced_kit");
-        Expect.that(count(c, "hbm:machine_reactor") == 2 && count(c, "hbm:machine_reactor_small") == 4
-                && count(c, "hbm:machine_rtg_grey") == 1 && count(c, "hbm:cell") == 32,
-                "advanced kit: 2 breeders, 4 research reactors, RTG, 32 empty cells");
+        Expect.that(count(c, "hbm:machine_reactor") == 0 && count(c, "hbm:machine_rtg_grey") == 1
+                        && count(c, "hbm:pile_brick") == 125 && count(c, "hbm:machine_industrial_turbine") == 4
+                        && count(c, "hbm:machine_centrifuge") == 2 && count(c, "hbm:machine_uf6_tank") == 2
+                        && count(c, "hbm:machine_puf6_tank") == 2 && count(c, "hbm:cell") == 32
+                        && count(c, "hbm:rod_empty") == 32 && count(c, "hbm:pellet_rtg") == 3,
+                "advanced kit: RTG, 125 pile bricks, 4 turbines, 32 empty cells");
         c.key("e");
         c.waitTicks(10);
         c.screenshot("61-kit-nuke-advanced");
@@ -338,19 +357,27 @@ public final class FinalArmorSetsB implements Scenario {
         c.waitTicks(10);
 
         openKit(c, "nuke_commercially_kit");
-        Expect.that(count(c, "hbm:machine_reactor") == 8 && count(c, "hbm:machine_reactor_small") == 8
-                && count(c, "hbm:iv_blood") == 8, "commercial kit: 8 breeders, 8 research reactors, 8 blood bags");
+        Expect.that(count(c, "hbm:machine_reactor") == 0 && count(c, "hbm:pile_brick") == 125
+                        && count(c, "hbm:machine_fluidtank") == 8 && count(c, "hbm:rod_quad_empty") == 64
+                        && count(c, "minecraft:ink_sac") == 64 && count(c, "hbm:iv_blood") == 8,
+                "commercial kit: 125 pile bricks, 8 tanks, 64 quad rod hulls, 8 blood bags");
 
         openKit(c, "gadget_kit");
-        Expect.that(count(c, "hbm:gadget_explosive8") == 4, "gadget kit: 4 early explosive lenses");
+        Expect.that(count(c, "hbm:gadget_explosive8") == 4 && count(c, "hbm:nuke_gadget") == 1,
+                "gadget kit: the bomb and 4 early explosive lenses");
         openKit(c, "man_kit");
-        Expect.that(count(c, "hbm:gadget_explosive8") == 4, "fat man kit: 4 early explosive lenses");
+        Expect.that(count(c, "hbm:gadget_explosive8") == 4 && count(c, "hbm:nuke_man") == 1,
+                "fat man kit: the bomb and 4 early explosive lenses");
         openKit(c, "mike_kit");
-        Expect.that(count(c, "hbm:man_explosive8") == 4, "ivy mike kit: 4 explosive lenses");
+        Expect.that(count(c, "hbm:man_explosive8") == 4 && count(c, "hbm:nuke_mike") == 1,
+                "ivy mike kit: the bomb and 4 explosive lenses");
         openKit(c, "tsar_kit");
-        Expect.that(count(c, "hbm:man_explosive8") == 4, "tsar kit: 4 explosive lenses");
+        Expect.that(count(c, "hbm:man_explosive8") == 4 && count(c, "hbm:nuke_tsar") == 1,
+                "tsar kit: the bomb and 4 explosive lenses");
         openKit(c, "prototype_kit");
-        Expect.that(count(c, "hbm:cell") == 4, "prototype kit: 4 SAS3 cells");
+        Expect.that(count(c, "hbm:cell") == 4 && count(c, "hbm:rod_quad_uranium") == 4
+                        && count(c, "hbm:rod_quad_lead") == 4 && count(c, "hbm:rod_quad_np237") == 2,
+                "prototype kit: 4 SAS3 cells and three breeding rod types");
         c.key("e");
         c.waitTicks(10);
         hoverItem(c, "hbm:cell");
@@ -547,6 +574,7 @@ public final class FinalArmorSetsB implements Scenario {
         int n = 0;
         for (JsonElement e : inventory.getAsJsonArray("slots")) {
             JsonObject s = e.getAsJsonObject();
+            if (!s.has("id") || s.get("id").isJsonNull()) continue;
             if (s.get("id").getAsString().equals(itemId)) n += s.get("count").getAsInt();
         }
         return n;

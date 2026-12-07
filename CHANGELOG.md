@@ -3,6 +3,45 @@
 Each release has a `## <version>` section; the release workflow uploads only the section matching
 `mod.version` in gradle.properties.
 
+## 1.0.8
+
+First release of **HBM's NTM New Times**: HBM's Nuclear Tech Mod 1.7.10 (X5894) ported to Minecraft
+1.20.1 Fabric on top of NTM Continuum. Only the displayed name is new. The mod id stays `hbm`, and
+every registry id, recipe, NBT key, config key and saved world stays compatible with Continuum
+1.20.1, so worlds, builds and addons made for it keep working.
+
+Requires Golem Core 1.0.8, Fabric API and GemRender, Fabric Loader 0.20.1+ and Java 17. On a Sodium
+client install Indium, or cables, poles, barrels and painted blocks are invisible.
+
+### Content
+
+- The 1.7.10 X5894 set and balance: ores and oil geology, machines and multiblocks,
+  RBMK / ZIRNOX / WATZ / DFC, bombs, missiles, satellites, turrets, guns, armour, radiation,
+  pollution, structures and loot.
+- `hbm.cfg` with 1.7's categories, keys and effective defaults (343 keys, no differing values).
+- The deviations the port cannot keep - vanilla copper, a few renamed machine ids, the
+  `RadiationSystemNT` radiation engine - are listed in `docs/audit/README.md` with their reasons.
+
+### Extras in this release
+
+- `hbmnt-showcase-datapack.zip`: every block and item on stands, placed into any world with
+  `/place template hbmnt:showcase_blocks ~ ~ ~` after `/reload`.
+- `HBM-NTM-New-Times-Modern-template.zip`: the mod's own textures at their real paths and sizes,
+  for repainting. A template, not a finished "Modern" pack.
+- Three optional addons, each a separate jar: **NT:Fixed** (bug fixes the 1:1 port keeps out of the
+  base mod), **NT:EMC** (an EMC value for every item except rare/collectible ids, pushed to
+  ProjectE when present) and **NT:Configured** (`hbm.cfg` overrides in one JSON file).
+
+### Verification
+
+- 15 static audits against the 1.7 source: registry ids, config, hazards, recipes, NBT, structures,
+  loot, advancements, worldgen, fluids, sounds, textures, machines and radiation.
+- In game: language keys and tooltips, every item icon, every block screen, held models, armour,
+  sounds, sky, particles, containers, worldgen, bombs, plus scripted gameplay runs for guns, power,
+  processing, logistics, RBMK, tools, space and armour. Details in `docs/audit/live-check.md`.
+- One real defect found and fixed: `DamageResistanceHandler.init()` never registered the final
+  armour sets' resistances, so the Fabulous Hat and No.9 silently did nothing.
+
 ## 1.0.7
 
 Requires Golem Core 1.0.7. Use GemRender 0.1.22; older versions are refused. Fabric needs Fabric Loader 0.20.1, and on

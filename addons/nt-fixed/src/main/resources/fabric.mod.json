@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "hbmnt_fixed",
+  "version": "${version}",
+  "name": "HBM's NTM NT:Fixed",
+  "description": "Bug fixes for HBM's Nuclear Tech Mod: restores the final-armour resistances on builds before 1.0.8 and gives raw-key items readable names. Companion addon for HBM's NTM New Times.",
+  "authors": [
+    "NTM Port"
+  ],
+  "license": "GPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "golemcore:entry": [
+      "com.hbmnt.fixed.FixedAddon"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": ">=1.20.1 <1.21",
+    "java": ">=17",
+    "golemcore": ">=1.0.0",
+    "hbm": ">=1.0.0"
+  }
+}

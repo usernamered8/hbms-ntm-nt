@@ -9,6 +9,8 @@ import com.hbm.handler.ArmorModHandler;
 import com.hbm.handler.ArmorUtil;
 import com.hbm.items.IProtectiveItem;
 import com.hbm.items.ModArmorItems;
+import com.hbm.items.ModArmorSetBItems;
+import com.hbm.items.ModArmorSetItems;
 import com.hbm.items.ModGearItems;
 import com.hbm.items.armor.ItemArmorMod;
 import com.hbm.items.armor.ArmorFSB;
@@ -80,6 +82,11 @@ public final class DamageResistanceHandler {
         // The profiles (1.7 DamageResistanceHandler.initDefaults) are the hbm:damage_resistance item and entity data maps
         // and the resistance of the hbm:armor_sets entries; registerItem/registerSet/ENTITY_STATS are a code layer below them.
         DamageEvents.install();
+        // 1.7 initDefaults also installed the worn-armour attack/damage handlers (IAttackHandler/IDamageHandler:
+        // the Fabulous Hat's 2-point floor and cancellation, No.9's). Nothing else calls these, so without
+        // this the two helmets silently did nothing.
+        ModArmorSetBItems.registerResistances();
+        ModArmorSetItems.registerResistances();
     }
 
     /** The code-registered item stats (read-only view). */

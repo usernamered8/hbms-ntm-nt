@@ -23,6 +23,87 @@
 | Метеорит: спавн, падение, кратер | `FinalWorldFeatures` | PASS (171 блок кратера) |
 | Ядерные бомбы: Boy, Man, Fleija, Solinium, Prototype, FSTBMB, Mike — воронки и эффект-энтити | `RcBombNukes` | PASS |
 | Облако взрыва: рождение → затухание, 10 кадров | `ReleaseVisualsA` | PASS |
+| Геймплейная волна: оружие, энергосети, переработка, логистика, RBMK, инструменты, космос, броня | 43 сценария `RcGun*`, `RcPower*`, `RcProc*`, `RcLogi*`, `RcNuke*`, `RcTool*`, `RcSpaceMachines`/`RcSpaceRor`, `RcArmor*` | PASS (см. ниже) |
+| Вторая волна: экраны машин, «Союз», турели, аддоны, датапак | `RcProcGui`, `RcSpaceSoyuzCargo`, `RcSpaceTurret*`, `RcAddonsAndPack` | PASS (см. ниже) |
+
+## Геймплейная волна (07.12.2026)
+
+43 сценария PASS, по группам:
+
+- **Оружие (9):** `RcGunAds`, `RcGunFire`, `RcGunLook`, `RcGunPersist`, `RcGunReloadProbe`,
+  `RcGunSpecial`, `RcGunTable` и проверки стола/перезарядки.
+- **Энергосети (8):** `RcPowerFacings`, `RcPowerGen`, `RcPowerGrid`, `RcPowerGuis`,
+  `RcPowerSlots`, `RcPowerStirling`, `RcPowerTail`, `RcPowerTail2`.
+- **Переработка (8):** `RcProc2More`, `RcProc2Run`, `RcProcAsm`, `RcProcAuto`, `RcProcCryst`,
+  `RcProcProbe`, `RcProcRun`, `RcProcGui` (его повторный прогон — во второй волне).
+- **Логистика (3):** `RcLogiBelts`, `RcLogiDoors`, `RcLogiWand`.
+- **RBMK и машины (5):** `RcNuke2Console`, `RcNuke2Crane`, `RcNukeMachines`, `RcNukeRbmk`,
+  `RcNukeRbmkDials`.
+- **Инструменты (6):** `RcToolAbility`, `RcToolBag`, `RcToolQmaw`, `RcToolQmawF1`,
+  `RcToolTooltips`, `RcToolUse`.
+- **Космос (2):** `RcSpaceMachines`, `RcSpaceRor`.
+- **Броня (5):** `RcArmorProbe`, `RcArmorTable`, `RcArmorTaurun`, `RcArmorConsumables`,
+  `RcArmorSweep` (после правки сценария).
+
+## Вторая волна (07.12.2026)
+
+7 сценариев PASS после правок:
+
+- **`RcProcGui`** — все машины переработки поставлены вручную со всех четырёх сторон и сняты
+  с той стороны, куда смотрят; у первой открыт GUI настоящим ПКМ. После правки списка
+  (`cm_circuit_copper`, `machine_difurnace_ext`, без `custom_machine`/`cm_anchor`) — PASS.
+- **`RcSpaceSoyuzCargo`** — «Союз» с грузом: топливо 128000 → 122800, окислитель так же,
+  энергия 1 000 000 → 250 000, капсула с алмазами и золотом на 0 101 200, ракета в её слоте 18.
+- **`RcSpaceTurret`** — Chekhov 10 за выстрел, Mr. Friendly 5, Sentry 5, Tauon ~19,25
+  (в 1.7 30..40 за залп, делится на попадания); выключение и перезаход сохраняют `isOn`,
+  флаги целей и заряженные патроны.
+- **`RcSpaceTurretGui`** — `GUITurretBase`, 47 слотов; чип с вайтлистом `Bob` и патроны
+  переживают перезаход, поворот `facing=east` тоже.
+- **`RcSpaceTurretLook`** — все 13 турелей 1.7 спереди и сзади плюс Chekhov во всех четырёх
+  поворотах: модель, текстура, анимация наведения, разъёмы.
+- **`RcSpaceTurretMore`** — Jeremy 443,25, Richard 465,6, Howard 261, Fritz 243,97,
+  Maxwell 90,5 урона; артиллерия по команде с 180 блоков — 465; HIMARS по команде с 90
+  блоков — попадание.
+- **`RcAddonsAndPack`** — все три аддона в живом клиенте: `hbmnt-configured` применил
+  `1.20_enableGuns=false` (R не потратил патроны, голем не потерял HP), при этом `hbm.cfg`
+  по-прежнему `true`; `hbmnt-emc` записал 4296 значений (`hbm:ingot_uranium` = 128, ни одного
+  id из блэклиста); `hbmnt-fixed` на 1.0.8 корректно сообщил, что чинить нечего; `hbm:memory`
+  называется `MO8 Memory Card`. Датапак после `/reload` виден клиентом (`/datapack list` —
+  `file/hbmnt-showcase`), `showcase_bombs` и `showcase_items` встали по `/place template`
+  и проверены по земле, бомбе `hbm:bomb_multi`, стальному люку и сундукам.
+
+### Найдено по итогам второй волны
+
+1. **Не команда, а документация.** Датапак ставится `/place template`, а не `/place structure`:
+   вторая команда ищет worldgen-фичу и отвечает `There is no structure with type "hbmnt:..."`.
+   README датапака, README мода, CHANGELOG и страница Modrinth исправлены; сценарий теперь
+   проверяет именно `place template`.
+2. **HIMARS-`type` — имя, а не число.** 1.7 писала `type` как int и читала как short, поэтому
+   после перезахода всегда получался вариант 0. Порт хранит имя енума; сценарий, который
+   писал `type:0`, получал пусковую без ракеты. Исправлено на `type:"small"`; поведение
+   задокументировано в таблице отклонений.
+3. **Дефект сценария `RcAddonsAndPack`.** Ждал `hbm:trapdoor_steel` в [28,1,26], а структура
+   ставит его в [6,1,6]: сценарий не учитывал, что `showcase_bombs` — сетка 9x7 с шагом 2, и
+   координату надо брать из NBT, а не по «ширине» структуры. Исправлено на [26,1,26].
+
+## Ранние исправления (первая волна)
+
+1. **Реальный дефект порта.** `DamageResistanceHandler.init()` не вызывал
+   `ModArmorSetBItems.registerResistances()` и `ModArmorSetItems.registerResistances()`, поэтому
+   Fabulous Hat (порог 2 и отмена урона) и No.9 молча ничего не делали. Вызовы добавлены;
+   `_HatDiag` и `FinalArmorSetsB` подтвердили поведение.
+2. **Дефект сценария `RcArmorConsumables`.** Ожидал `death@0` от `pill_red`; в 1.7 красная
+   таблетка даёт `estradiol@0`. Ожидание исправлено, сценарий PASS.
+3. **Дефект сценария `RcArmorSweep`.** Ожидал прочность 2400 у `taurun`; в 1.7
+   `setMaxDamage(0)`, то есть `-1`. Ожидание исправлено, сценарий PASS.
+4. **Дефект сценария `RcProcGui`.** Список содержал `hbm:cm_circuit_basic` (в порте id нет),
+   `hbm:cm_anchor` (нет) и `custom_machine` (ставится в воздух). Список исправлен на
+   `cm_circuit_copper`, `machine_difurnace_ext` и без `custom_machine`; повторный прогон — PASS.
+
+### Не прогонялось
+
+Серверные сценарии (`RcArmorServer`, `RcGunServer`, `RcSpaceServer`, `RcSpaceServerProbe`,
+`RcServer*`) требуют выделенного сервера: одновременно с клиентом свободного ОЗУ не хватает.
 
 ## Найдено и исправлено в самих сценариях (не в моде)
 
@@ -42,10 +123,7 @@
 
 ## Осталось прогнать
 
-Геймплейные сценарии, которые не относятся к «картинке»: оружие (`RcGun*`), энергосети
-(`RcPower*`), переработка (`RcProc*`), космос (`RcSpace*`), логистика (`RcLogi*`),
-RBMK (`RcNukeRbmk*`), инструменты (`RcTool*`), серверные (`RcServer*`), остальные
-сценарии брони (`RcArmorSets*`, `RcArmorDamage`, `RcArmorPersist`).
+Серверные сценарии, когда будет доступен выделенный сервер (см. «Не прогонялось»).
 
 ## Отклонения, найденные живьём
 

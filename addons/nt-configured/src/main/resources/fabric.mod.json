@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "hbmnt_configured",
+  "version": "${version}",
+  "name": "HBM's NTM NT:Configured",
+  "description": "Keeps hbm.cfg overrides in one JSON file outside the mod, so a pack update cannot lose them. Companion addon for HBM's NTM New Times.",
+  "authors": [
+    "NTM Port"
+  ],
+  "license": "GPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "preLaunch": [
+      "com.hbmnt.configured.ConfiguredAddon"
+    ],
+    "golemcore:entry": [
+      "com.hbmnt.configured.ConfiguredAddon"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": ">=1.20.1 <1.21",
+    "java": ">=17",
+    "golemcore": ">=1.0.0",
+    "hbm": ">=1.0.0"
+  }
+}

@@ -1,0 +1,49 @@
+plugins {
+    id 'fabric-loom' version '1.16.3' apply false
+}
+
+subprojects {
+    apply plugin: 'fabric-loom'
+    apply plugin: 'java'
+
+    group = 'com.hbmnt.addons'
+    version = project.property('addon_version')
+    base {
+        archivesName = "hbmnt-${project.name.replaceFirst('^nt-', '')}"
+    }
+
+    repositories {
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+    }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${project.property('minecraft_version')}"
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${project.property('fabric_loader_version')}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${project.property('fabric_api_version')}"
+        // Named (pre-remap) classes from the main build: addon code may call HBM and Golem Core APIs,
+        // but never bundles them. They are compileOnly; the player installs the two mods.
+        compileOnly files(new File(rootDir, rootProject.property('hbm_classes')))
+        compileOnly files(new File(rootDir, rootProject.property('golem_classes')))
+    }
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(17)
+        }
+        withSourcesJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 17
+        options.encoding = 'UTF-8'
+    }
+
+    processResources {
+        inputs.property 'version', project.version
+        filesMatching('fabric.mod.json') {
+            expand version: project.version
+        }
+    }
+}

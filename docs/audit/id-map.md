@@ -1,12 +1,12 @@
 # 1.7 X5894 ids without a same-named port id
 
-`flattened`: port has `<id>_*`. `named`: same display name under another id. `source`: the id string occurs in the port source. `unexplained`: no trace, open by hand.
+`vanilla`: 1.20 ships it, the port folds the 1.7 id onto the vanilla one. `flattened`: port has `<id>_*`. `named`: same display name under another id. `source`: the id string occurs in the port source. `unexplained`: no trace, open by hand.
 
 | kind | 1.7 id | how | port counterpart | 1.7 name |
 | --- | --- | --- | --- | --- |
 | block | `block_cap` | flattened | block_cap_fritz, block_cap_korl, block_cap_nuka, block_cap_quantum, block_cap_rad, block_cap_sparkle |  |
 | block | `block_coke` | flattened | block_coke_coal, block_coke_lignite, block_coke_petroleum |  |
-| block | `block_copper` | named~ | block_red_copper | block of copper |
+| block | `block_copper` | vanilla | minecraft:copper_block | block of copper |
 | block | `book_guide` | flattened | book_guide_block |  |
 | block | `brick_double_slab` | source | com\hbm\world\gen\nbt\LegacyStructurePalette.java |  |
 | block | `brick_jungle_glyph` | flattened | brick_jungle_glyph_0, brick_jungle_glyph_1, brick_jungle_glyph_10, brick_jungle_glyph_11, brick_jungle_glyph_12, brick_jungle_glyph_13 |  |
@@ -54,7 +54,7 @@
 | block | `ore_basalt` | flattened | ore_basalt_asbestos, ore_basalt_fluorite, ore_basalt_gem, ore_basalt_molysite, ore_basalt_sulfur |  |
 | block | `ore_bedrock` | flattened | ore_bedrock_block, ore_bedrock_oil |  |
 | block | `ore_cinnebar` | named | ore_cinnabar | cinnabar ore |
-| block | `ore_copper` | source | com\hbm\world\gen\nbt\LegacyStructurePalette.java | copper ore |
+| block | `ore_copper` | vanilla | minecraft:copper_ore | copper ore |
 | block | `ore_depth_cinnebar` | named | ore_depth_cinnabar | depth cinnabar ore |
 | block | `ore_meteor` | flattened | ore_meteor_aluminium, ore_meteor_cobalt, ore_meteor_copper, ore_meteor_iron, ore_meteor_rareearth |  |
 | block | `pink_double_slab` | source | com\hbm\handler\jei\HbmRecipeViewer.java |  |
@@ -150,7 +150,7 @@
 | item | `grenade_fuze` | flattened | grenade_fuze_airburst, grenade_fuze_impact, grenade_fuze_s15, grenade_fuze_s3, grenade_fuze_s7 |  |
 | item | `grenade_shell` | flattened | grenade_shell_frag, grenade_shell_nuke, grenade_shell_stick, grenade_shell_tech |  |
 | item | `holotape_image` | flattened | holotape_image_holo_challenge, holotape_image_holo_digamma, holotape_image_holo_f3_iv, holotape_image_holo_f3_rc, holotape_image_holo_f3_wm, holotape_image_holo_fe_corridor |  |
-| item | `ingot_copper` | source | com\hbm\inventory\recipes\ModCraftingRecipes.java | industrial grade copper ingot |
+| item | `ingot_copper` | vanilla | minecraft:copper_ingot | industrial grade copper ingot |
 | item | `ingot_metal` | flattened | ingot_metal_bar, ingot_metal_beacon, ingot_metal_casing, ingot_metal_clockwork, ingot_metal_counter, ingot_metal_detector |  |
 | item | `ingot_raw` | flattened | ingot_raw_borax, ingot_raw_neodymium, ingot_raw_redstone, ingot_raw_slag, ingot_raw_sodium, ingot_raw_strontium |  |
 | item | `item_expensive` | flattened | item_expensive_bronze_tubes, item_expensive_circuit, item_expensive_cmb_tubes, item_expensive_computer, item_expensive_degenerate_matter, item_expensive_ferro_plating |  |
