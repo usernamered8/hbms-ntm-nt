@@ -20,13 +20,13 @@ Deliberate deviations (vanilla copper, a few renamed machine ids, the `Radiation
 
 1. Install **Fabric Loader 0.20.1+** for Minecraft **1.20.1**.
 2. Put in `mods/`:
-   - `hbm-fabric-<version>+1.20.1.jar`;
-   - **Fabric API**;
-   - **Golem Core** (required library; get `golemcore-fabric-1.0.8+1.20.1.jar` from its [GitHub release](https://github.com/Warfactory-Official/Golem-Core/releases/tag/v1.0.8-build.2));
-   - **GemRender** (machine rendering).
-3. With **Sodium**, also add **Indium**: without it cables, poles, barrels and painted blocks can be invisible.
+   - `hbm-fabric-<version>+1.20.1.jar` (from this page);
+   - **[Fabric API](https://modrinth.com/mod/fabric-api)**;
+   - **Golem Core** — required library, take `golemcore-fabric-1.0.8+1.20.1.jar` from the [Golem Core releases page](https://github.com/Warfactory-Official/Golem-Core/releases);
+   - **GemRender** — machine rendering, take `gemrender-0.1.25+1.20.1-fabric.jar` from the [GemRender releases page](https://github.com/Warfactory-Official/GemRender/releases). It has no Modrinth page yet; the GitHub release is the official download.
+3. With **Sodium**, also add **[Indium](https://modrinth.com/mod/indium)**: without it cables, poles, barrels and painted blocks can be invisible.
 
-The server needs the same mods as the client, minus client-only rendering mods.
+The server needs the same mods as the client, minus client-only rendering mods. If a listed version is superseded, open the same releases page and take the newest `+1.20.1` jar.
 
 ## Optional addons
 
@@ -43,6 +43,12 @@ The same release also ships:
 - Three optional addon jars in the same GitHub release: **NT:Fixed**, **NT:EMC** and **NT:Configured**.
 
 All of it is optional and is not needed to play.
+
+## Dependencies
+
+- **Required:** Fabric API, [Golem Core](https://github.com/Warfactory-Official/Golem-Core/releases) (library, not on Modrinth).
+- **Recommended:** [GemRender](https://github.com/Warfactory-Official/GemRender/releases) (machine rendering, not on Modrinth), and [Indium](https://modrinth.com/mod/indium) when Sodium is installed.
+- **Optional:** JEI, REI, EMI, CC: Tweaked, AE2, Pipez, KubeJS, Jade.
 
 ## Compatibility
 
