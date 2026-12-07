@@ -4,8 +4,9 @@
 - `modrinth.md` — готовая страница проекта, зависимости, галерея и чек-лист.
 
 Публикация **не начинается**, пока не пройдена живая проверка в игре и пользователь не
-подтвердил её. Для загрузки нужны:
+подтвердил её. Куда и чем публикуем:
 
-- GitHub: владелец (`<owner>`) и либо установленный `gh`, либо remote + push вручную.
-- Modrinth: `MODRINTH_TOKEN` и id нового проекта (не апстрима).
-- CurseForge: `CURSEFORGE_TOKEN` и числовой id проекта, если публикуем и туда.
+- GitHub: `usernamered8/hbms-ntm-nt`, push через `https://x-access-token:<token>@github.com/...`;
+  токен в репозиторий не попадает.
+- Modrinth: проект `hbmsntmnts` (id в `gradle.properties`), токен — `MODRINTH_TOKEN`.
+- CurseForge: не публикуем, пока нет своего project id.

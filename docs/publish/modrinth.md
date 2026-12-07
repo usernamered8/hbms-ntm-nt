@@ -1,8 +1,7 @@
 # Страница Modrinth
 
-Черновик для проекта **HBM's NTM New Times**. Поля ниже можно копировать в форму Modrinth
-как есть; `<owner>` замените на GitHub-владельца, `<modrinth-project-id>` — на id проекта
-после создания страницы.
+Черновик для проекта **HBM's NTM New Times**. Поля ниже — то, что уходит в форму Modrinth и в
+API при создании страницы (slug `hbmsntmnts`, GitHub `usernamered8/hbms-ntm-nt`).
 
 ## Название
 
@@ -13,7 +12,7 @@ HBM's NTM New Times
 ## Slug
 
 ```
-hbm-ntm-new-times
+hbmsntmnts
 ```
 
 ## Краткое описание (summary, до 256 символов)
@@ -62,7 +61,7 @@ Continuum 1.20.1, продолжают работать.
 - радиация, загрязнение, защита, эффекты и звуки;
 - рецепты, дроп, достижения и конфиг `hbm.cfg` с теми же ключами и значениями.
 
-Подробности и список осознанных отклонений — в [`docs/audit/`](https://github.com/<owner>/hbm-ntm-new-times/tree/main/docs/audit).
+Подробности и список осознанных отклонений — в [`docs/audit/`](https://github.com/usernamered8/hbms-ntm-nt/tree/main/docs/audit).
 
 ## Установка
 
@@ -129,9 +128,9 @@ NTM Reloaded, NTM NEXT, NTM Continuum и Golem Core.
 
 ## Ссылки
 
-- Исходники: <https://github.com/<owner>/hbm-ntm-new-times>
-- Ошибки: <https://github.com/<owner>/hbm-ntm-new-times/issues>
-- Аудиты 1:1: <https://github.com/<owner>/hbm-ntm-new-times/tree/main/docs/audit>
+- Исходники: <https://github.com/usernamered8/hbms-ntm-nt>
+- Ошибки: <https://github.com/usernamered8/hbms-ntm-nt/issues>
+- Аудиты 1:1: <https://github.com/usernamered8/hbms-ntm-nt/tree/main/docs/audit>
 ```
 
 ## Галерея
@@ -149,20 +148,20 @@ NTM Reloaded, NTM NEXT, NTM Continuum и Golem Core.
 
 ## Зависимости на странице
 
-| Проект | Тип |
-|---|---|
-| Fabric API | Required |
-| Golem Core | Required |
-| GemRender | Required |
-| Indium | Required only with Sodium |
-| JEI / REI / EMI | Optional |
-| CC: Tweaked | Optional |
-| ProjectE | Optional, только для NT:EMC |
+| Проект | Тип | id |
+|---|---|---|
+| Fabric API | Required | `P7dR8mSH` |
+| Indium (нужен вместе с Sodium) | Required | `Orvt0mRa` |
+| Golem Core | Required, на Modrinth нет | GitHub `Warfactory-Official/Golem-Core` |
+| GemRender | Required, на Modrinth нет | CurseForge `gemrender` |
+| JEI / REI / EMI | Optional | — |
+| CC: Tweaked | Optional | — |
+| ProjectE | Optional, только для NT:EMC | — |
 
 ## Чек-лист публикации
 
-- [ ] Создан проект, получен `modrinthProjectId`.
-- [ ] Заполнены `<owner>` и ссылки на репозиторий.
+- [x] Создан проект `hbmsntmnts`, id — в `gradle.properties` (`golem.build.publish.modrinthProject`).
+- [x] Ссылки ведут на `usernamered8/hbms-ntm-nt`.
 - [ ] Jar собран из коммита, который прошёл живую проверку.
 - [ ] В `fabric.mod.json` имя **HBM's NTM New Times**, id `hbm`, лицензия GPL-3.0.
 - [ ] Указаны Golem Core, Fabric API и GemRender; для Sodium — Indium.

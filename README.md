@@ -70,7 +70,7 @@ Publishing waits for a live in-game check; see [`docs/audit/live-check.md`](docs
 
    ```bash
    git clone https://github.com/Warfactory-Official/Golem-Core.git
-   git clone https://github.com/<owner>/hbm-ntm-new-times.git
+   git clone https://github.com/usernamered8/hbms-ntm-nt.git
    ```
 
 2. **Java.** Any JDK 17 or newer runs Gradle. The JDKs each Minecraft version needs (25 for 26.1, 21 for 1.21.1, 17 for
@@ -80,7 +80,7 @@ Publishing waits for a live in-game check; see [`docs/audit/live-check.md`](docs
 
    ```bash
    cd Golem-Core && ./gradlew chiseledBuild
-   cd ../hbm-ntm-new-times && ./gradlew chiseledBuild
+   cd ../hbms-ntm-nt && ./gradlew chiseledBuild
    ```
 
    Rebuild Golem Core this way whenever you change it or its version.
