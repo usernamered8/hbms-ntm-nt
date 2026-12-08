@@ -77,3 +77,6 @@ Distant Horizons выключен по вашему выбору: это сам�
 
 Серверный набор для Android/Termux: `dist/hbmnt-server-kit/` (Fabric 1.20.1, loader 0.20.1,
 только серверные моды, `max-tick-time=-1`, `allow-flight=true`, `online-mode=false`).
+Проверка на ПК прошла: `Done (49.860s)`, 64 мода, спавн сгенерирован за 40,8 с,
+единственный ERROR — известный `No data fixer registered for anomaly`.
+Описание набора — `docs/publish/server-kit.md`, zip 218 МБ в `dist/`.
