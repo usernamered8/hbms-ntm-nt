@@ -55,3 +55,25 @@ Distant Horizons выключен по вашему выбору: это сам�
 - Если повторится тот же `insufficient memory`, закройте браузер и другие Java-процессы:
   у вас занято ~3,7 ГБ из 7,9 ГБ ещё до запуска игры.
 - Файл подкачки на D: 4–12 ГБ — этого мало при 8 ГБ RAM; лучше поставить 8192–16384 МБ.
+
+## Второй заход (08.12): «11 FPS» и sky-пак
+
+Игрок сообщил «чутка поменял настройки, 11 фпс». Разбор:
+
+- **FpsReducer** (`config/fpsreducer.json`): `idleFps: 10`, `reducingInBackground: true`,
+  `reducingInGameMenu: true`, профиль Eco. В меню/настройках и при неактивном окне мод режет
+  кадры до 10 — «11 FPS» в экране настроек это его работа, а не производительность игры.
+  Проверять FPS нужно в мире, с окном в фокусе, по F3.
+- **Hyper Realistic Sky** (283 МБ): 541 скайбокс из 541 не загрузился
+  (`No key schemaVersion … No key type`), 554 исключения в `latest.log`. Пак несовместим с
+  FabricSkyboxes 0.7.3 и не даёт ничего, кроме трафика и памяти. Убран в `resourcepacks-off`,
+  запись удалена из `options.txt` (`options.txt.bak-sky`).
+- Distant Horizons игрок вернул в `mods` сам; его `DistantHorizons.toml` остался урезанным
+  (96 / LOW / 2 потока).
+- В логе `Can't keep up!` встретился только на входе в мир (загрузка 21,4 с) и на выходе
+  (сохранение), а не в игре; сессия в мире длилась 2,5 минуты.
+- Добавлен `spark-1.10.53-fabric.jar` для реального профайлинга: `docs/audit/spark-profiling.md`.
+- Две карты одновременно (JourneyMap + Xaero World Map) — лишняя нагрузка на CPU/RAM.
+
+Серверный набор для Android/Termux: `dist/hbmnt-server-kit/` (Fabric 1.20.1, loader 0.20.1,
+только серверные моды, `max-tick-time=-1`, `allow-flight=true`, `online-mode=false`).
