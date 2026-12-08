@@ -79,6 +79,8 @@ Distant Horizons выключен по вашему выбору: это сам�
 только серверные моды, `max-tick-time=-1`, `allow-flight=true`, `online-mode=false`).
 Проверка на ПК прошла: `Done (49.860s)`, 64 мода, спавн сгенерирован за 40,8 с,
 единственный ERROR — известный `No data fixer registered for anomaly`.
-Описание набора — `docs/publish/server-kit.md`, zip 218 МБ в `dist/`.
+Описание набора — `docs/publish/server-kit.md`, zip 219 МБ в `dist/`.
 Под телефон с 5 ГБ RAM набор настроен на heap 1.5 ГБ (`start-termux.sh`) и `max-players=4`:
 при ~2.9 ГБ свободных 2 ГБ heap + нативная память не влезают.
+Повторный прогон ровно с телефонной конфигурацией (`-Xms512M -Xmx1536M`, готовый мир):
+`Done (2.206s)`, 66 модов, весь старт 25 с; мир-спавн дописан в `world/` (13 МБ).
