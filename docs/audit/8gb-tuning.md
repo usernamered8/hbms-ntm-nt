@@ -80,3 +80,5 @@ Distant Horizons выключен по вашему выбору: это сам�
 Проверка на ПК прошла: `Done (49.860s)`, 64 мода, спавн сгенерирован за 40,8 с,
 единственный ERROR — известный `No data fixer registered for anomaly`.
 Описание набора — `docs/publish/server-kit.md`, zip 218 МБ в `dist/`.
+Под телефон с 5 ГБ RAM набор настроен на heap 1.5 ГБ (`start-termux.sh`) и `max-players=4`:
+при ~2.9 ГБ свободных 2 ГБ heap + нативная память не влезают.
